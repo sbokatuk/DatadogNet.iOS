@@ -35,6 +35,13 @@ if [ -z "${sdk_version}" ]; then
     exit 1
 fi
 
+# dotnet/runtime#139072: the 10.0.16 arm64 simulator pack contains a dylib with
+# inconsistent signing timestamps. Use the previous signed runtime for this test
+# app until the SDK selects a newer patch. The package builds use SDK defaults.
+if [[ "$sdk_major" = 10 && "$SIMULATOR_RID" = iossimulator-arm64 && "$sdk_version" = 10.0.405 ]]; then
+    export RuntimeFrameworkVersion=10.0.15
+fi
+
 SDK_DIR="$(mktemp -d)"
 trap 'rm -rf "${SDK_DIR}"' EXIT
 printf '{ "sdk": { "version": "%s", "rollForward": "latestFeature" } }\n' "${sdk_version}" \

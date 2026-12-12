@@ -286,8 +286,7 @@ jobs:
     if: ${{ inputs.verify }}
     timeout-minutes: 45
     needs: pack
-    # Use the newer host codesign for .NET 10 runtime dylibs. Both images carry Xcode 26.0.1.
-    runs-on: ${{ startsWith(matrix.target-framework, 'net10.') && 'macos-26' || 'macos-15' }}
+    runs-on: macos-15
     strategy:
       # fail-fast off: when one target framework breaks it is worth knowing whether the other did
       # too, since "net8 only" and "both" point at very different causes.
