@@ -36,8 +36,9 @@ namespace DatadogRUM
 		Unity = 6,
 		KotlinMultiplatform = 7,
 		Electron = 8,
-		RumCpp = 9,
-		Maui = 10
+		Cpp = 9,
+		Maui = 10,
+		Unreal = 11
 	}
 
 	[Native]
@@ -140,8 +141,9 @@ namespace DatadogRUM
 		Unity = 7,
 		KotlinMultiplatform = 8,
 		Electron = 9,
-		RumCpp = 10,
-		Maui = 11
+		Cpp = 10,
+		Maui = 11,
+		Unreal = 12
 	}
 
 	[Native]
@@ -166,8 +168,9 @@ namespace DatadogRUM
 		Unity = 6,
 		KotlinMultiplatform = 7,
 		Electron = 8,
-		RumCpp = 9,
-		Maui = 10
+		Cpp = 9,
+		Maui = 10,
+		Unreal = 11
 	}
 
 	[Native]
@@ -340,17 +343,20 @@ namespace DatadogRUM
 		None = 0,
 		Android = 1,
 		Browser = 2,
-		Ios = 3,
-		ReactNative = 4,
-		Flutter = 5,
-		Roku = 6,
-		Ndk = 7,
-		IosIl2cpp = 8,
-		NdkIl2cpp = 9,
-		Windows = 10,
-		Macos = 11,
-		Linux = 12,
-		Maui = 13
+		BrowserWasm = 3,
+		Ios = 4,
+		ReactNative = 5,
+		Flutter = 6,
+		Roku = 7,
+		Ndk = 8,
+		IosIl2cpp = 9,
+		NdkIl2cpp = 10,
+		Windows = 11,
+		Macos = 12,
+		Linux = 13,
+		Maui = 14,
+		Nodejs = 15,
+		Unreal = 16
 	}
 
 	[Native]
@@ -407,8 +413,9 @@ namespace DatadogRUM
 		Unity = 7,
 		KotlinMultiplatform = 8,
 		Electron = 9,
-		RumCpp = 10,
-		Maui = 11
+		Cpp = 10,
+		Maui = 11,
+		Unreal = 12
 	}
 
 	[Native]
@@ -442,8 +449,9 @@ namespace DatadogRUM
 		Unity = 6,
 		KotlinMultiplatform = 7,
 		Electron = 8,
-		RumCpp = 9,
-		Maui = 10
+		Cpp = 9,
+		Maui = 10,
+		Unreal = 11
 	}
 
 	[Native]
@@ -587,8 +595,9 @@ namespace DatadogRUM
 		Unity = 7,
 		KotlinMultiplatform = 8,
 		Electron = 9,
-		RumCpp = 10,
-		Maui = 11
+		Cpp = 10,
+		Maui = 11,
+		Unreal = 12
 	}
 
 	[Native]
@@ -617,8 +626,9 @@ namespace DatadogRUM
 		Unity = 6,
 		KotlinMultiplatform = 7,
 		Electron = 8,
-		RumCpp = 9,
-		Maui = 10
+		Cpp = 9,
+		Maui = 10,
+		Unreal = 11
 	}
 
 	[Native]
@@ -762,7 +772,8 @@ namespace DatadogRUM
 		Font = 7,
 		Media = 8,
 		Other = 9,
-		Native = 10
+		Native = 10,
+		Message = 11
 	}
 
 	[Native]
@@ -786,8 +797,9 @@ namespace DatadogRUM
 		Unity = 7,
 		KotlinMultiplatform = 8,
 		Electron = 9,
-		RumCpp = 10,
-		Maui = 11
+		Cpp = 10,
+		Maui = 11,
+		Unreal = 12
 	}
 
 	[Native]
@@ -818,8 +830,9 @@ namespace DatadogRUM
 		Unity = 6,
 		KotlinMultiplatform = 7,
 		Electron = 8,
-		RumCpp = 9,
-		Maui = 10
+		Cpp = 9,
+		Maui = 10,
+		Unreal = 11
 	}
 
 	[Native]
@@ -961,8 +974,9 @@ namespace DatadogRUM
 		Unity = 7,
 		KotlinMultiplatform = 8,
 		Electron = 9,
-		RumCpp = 10,
-		Maui = 11
+		Cpp = 10,
+		Maui = 11,
+		Unreal = 12
 	}
 
 	[Native]
@@ -993,8 +1007,9 @@ namespace DatadogRUM
 		Unity = 6,
 		KotlinMultiplatform = 7,
 		Electron = 8,
-		RumCpp = 9,
-		Maui = 10
+		Cpp = 9,
+		Maui = 10,
+		Unreal = 11
 	}
 
 	[Native]
@@ -1093,8 +1108,9 @@ namespace DatadogRUM
 		Unity = 7,
 		KotlinMultiplatform = 8,
 		Electron = 9,
-		RumCpp = 10,
-		Maui = 11
+		Cpp = 10,
+		Maui = 11,
+		Unreal = 12
 	}
 
 	[Native]
@@ -1125,8 +1141,9 @@ namespace DatadogRUM
 		Unity = 6,
 		KotlinMultiplatform = 7,
 		Electron = 8,
-		RumCpp = 9,
-		Maui = 10
+		Cpp = 9,
+		Maui = 10,
+		Unreal = 11
 	}
 
 	[Native]
@@ -1250,8 +1267,9 @@ namespace DatadogRUM
 		Unity = 7,
 		KotlinMultiplatform = 8,
 		Electron = 9,
-		RumCpp = 10,
-		Maui = 11
+		Cpp = 10,
+		Maui = 11,
+		Unreal = 12
 	}
 
 	[Native]
@@ -1281,8 +1299,9 @@ namespace DatadogRUM
 		Unity = 6,
 		KotlinMultiplatform = 7,
 		Electron = 8,
-		RumCpp = 9,
-		Maui = 10
+		Cpp = 9,
+		Maui = 10,
+		Unreal = 11
 	}
 
 	[Native]
@@ -1406,8 +1425,9 @@ namespace DatadogRUM
 		Unity = 7,
 		KotlinMultiplatform = 8,
 		Electron = 9,
-		RumCpp = 10,
-		Maui = 11
+		Cpp = 10,
+		Maui = 11,
+		Unreal = 12
 	}
 
 	[Native]
@@ -1422,8 +1442,9 @@ namespace DatadogRUM
 		Unity = 6,
 		KotlinMultiplatform = 7,
 		Electron = 8,
-		RumCpp = 9,
-		Maui = 10
+		Cpp = 9,
+		Maui = 10,
+		Unreal = 11
 	}
 
 	[Native]
@@ -1547,8 +1568,9 @@ namespace DatadogRUM
 		Unity = 7,
 		KotlinMultiplatform = 8,
 		Electron = 9,
-		RumCpp = 10,
-		Maui = 11
+		Cpp = 10,
+		Maui = 11,
+		Unreal = 12
 	}
 
 	[Native]
@@ -1589,8 +1611,9 @@ namespace DatadogRUM
 		Unity = 5,
 		KotlinMultiplatform = 6,
 		Electron = 7,
-		RumCpp = 8,
-		Maui = 9
+		Cpp = 8,
+		Maui = 9,
+		Unreal = 10
 	}
 
 	[Native]
@@ -1668,8 +1691,9 @@ namespace DatadogRUM
 		Unity = 5,
 		KotlinMultiplatform = 6,
 		Electron = 7,
-		RumCpp = 8,
-		Maui = 9
+		Cpp = 8,
+		Maui = 9,
+		Unreal = 10
 	}
 
 	[Native]
@@ -1683,7 +1707,360 @@ namespace DatadogRUM
 		Unity = 5,
 		KotlinMultiplatform = 6,
 		Electron = 7,
-		RumCpp = 8,
-		Maui = 9
+		Cpp = 8,
+		Maui = 9,
+		Unreal = 10
+	}
+
+	[Native]
+	public enum DDRUMActionEventExecutionContextExecutionContextType : long
+	{
+		MainProcess = 0,
+		RendererProcess = 1,
+		UtilityProcess = 2
+	}
+
+	[Native]
+	public enum DDRUMErrorEventErrorWasmModulesDebugInfoType : long
+	{
+		None = 0,
+		Dwarf = 1,
+		Sourcemap = 2,
+		Unknown = 3
+	}
+
+	[Native]
+	public enum DDRUMErrorEventExecutionContextExecutionContextType : long
+	{
+		MainProcess = 0,
+		RendererProcess = 1,
+		UtilityProcess = 2
+	}
+
+	[Native]
+	public enum DDRUMLongTaskEventExecutionContextExecutionContextType : long
+	{
+		MainProcess = 0,
+		RendererProcess = 1,
+		UtilityProcess = 2
+	}
+
+	[Native]
+	public enum DDRUMResourceEventExecutionContextExecutionContextType : long
+	{
+		MainProcess = 0,
+		RendererProcess = 1,
+		UtilityProcess = 2
+	}
+
+	[Native]
+	public enum DDRUMResourceEventResourceMessageAPI : long
+	{
+		Invoke = 0,
+		Handle = 1,
+		Send = 2,
+		SendSync = 3,
+		On = 4
+	}
+
+	[Native]
+	public enum DDRUMResourceEventResourceMessageRole : long
+	{
+		Source = 0,
+		Destination = 1
+	}
+
+	[Native]
+	public enum DDRUMTimeseriesCpuEventDDSessionPlan : long
+	{
+		None = 0,
+		Plan1 = 1,
+		Plan2 = 2
+	}
+
+	[Native]
+	public enum DDRUMTimeseriesCpuEventDDSessionRUMSessionPrecondition : long
+	{
+		None = 0,
+		UserAppLaunch = 1,
+		InactivityTimeout = 2,
+		MaxDuration = 3,
+		BackgroundLaunch = 4,
+		Prewarm = 5,
+		FromNonInteractiveSession = 6,
+		ExplicitStop = 7
+	}
+
+	[Native]
+	public enum DDRUMTimeseriesCpuEventDeviceDeviceType : long
+	{
+		None = 0,
+		Mobile = 1,
+		Desktop = 2,
+		Tablet = 3,
+		Tv = 4,
+		GamingConsole = 5,
+		Bot = 6,
+		Other = 7
+	}
+
+	[Native]
+	public enum DDRUMTimeseriesCpuEventExecutionContextExecutionContextType : long
+	{
+		MainProcess = 0,
+		RendererProcess = 1,
+		UtilityProcess = 2
+	}
+
+	[Native]
+	public enum DDRUMTimeseriesCpuEventRUMConnectivityEffectiveType : long
+	{
+		None = 0,
+		Slow2g = 1,
+		EffectiveType2g = 2,
+		EffectiveType3g = 3,
+		EffectiveType4g = 4
+	}
+
+	[Native]
+	public enum DDRUMTimeseriesCpuEventRUMConnectivityInterfaces : long
+	{
+		None = 0,
+		Bluetooth = 1,
+		Cellular = 2,
+		Ethernet = 3,
+		Wifi = 4,
+		Wimax = 5,
+		Mixed = 6,
+		Other = 7,
+		Unknown = 8,
+		InterfacesNone = 9
+	}
+
+	[Native]
+	public enum DDRUMTimeseriesCpuEventRUMConnectivityStatus : long
+	{
+		Connected = 0,
+		NotConnected = 1,
+		Maybe = 2
+	}
+
+	[Native]
+	public enum DDRUMTimeseriesCpuEventSessionRUMSessionType : long
+	{
+		User = 0,
+		Synthetics = 1,
+		CiTest = 2
+	}
+
+	[Native]
+	public enum DDRUMTimeseriesCpuEventSource : long
+	{
+		None = 0,
+		Android = 1,
+		Ios = 2,
+		Browser = 3,
+		Flutter = 4,
+		ReactNative = 5,
+		Roku = 6,
+		Unity = 7,
+		KotlinMultiplatform = 8,
+		Electron = 9,
+		Cpp = 10,
+		Maui = 11,
+		Unreal = 12
+	}
+
+	[Native]
+	public enum DDRUMTimeseriesMemoryEventDDSessionPlan : long
+	{
+		None = 0,
+		Plan1 = 1,
+		Plan2 = 2
+	}
+
+	[Native]
+	public enum DDRUMTimeseriesMemoryEventDDSessionRUMSessionPrecondition : long
+	{
+		None = 0,
+		UserAppLaunch = 1,
+		InactivityTimeout = 2,
+		MaxDuration = 3,
+		BackgroundLaunch = 4,
+		Prewarm = 5,
+		FromNonInteractiveSession = 6,
+		ExplicitStop = 7
+	}
+
+	[Native]
+	public enum DDRUMTimeseriesMemoryEventDeviceDeviceType : long
+	{
+		None = 0,
+		Mobile = 1,
+		Desktop = 2,
+		Tablet = 3,
+		Tv = 4,
+		GamingConsole = 5,
+		Bot = 6,
+		Other = 7
+	}
+
+	[Native]
+	public enum DDRUMTimeseriesMemoryEventExecutionContextExecutionContextType : long
+	{
+		MainProcess = 0,
+		RendererProcess = 1,
+		UtilityProcess = 2
+	}
+
+	[Native]
+	public enum DDRUMTimeseriesMemoryEventRUMConnectivityEffectiveType : long
+	{
+		None = 0,
+		Slow2g = 1,
+		EffectiveType2g = 2,
+		EffectiveType3g = 3,
+		EffectiveType4g = 4
+	}
+
+	[Native]
+	public enum DDRUMTimeseriesMemoryEventRUMConnectivityInterfaces : long
+	{
+		None = 0,
+		Bluetooth = 1,
+		Cellular = 2,
+		Ethernet = 3,
+		Wifi = 4,
+		Wimax = 5,
+		Mixed = 6,
+		Other = 7,
+		Unknown = 8,
+		InterfacesNone = 9
+	}
+
+	[Native]
+	public enum DDRUMTimeseriesMemoryEventRUMConnectivityStatus : long
+	{
+		Connected = 0,
+		NotConnected = 1,
+		Maybe = 2
+	}
+
+	[Native]
+	public enum DDRUMTimeseriesMemoryEventSessionRUMSessionType : long
+	{
+		User = 0,
+		Synthetics = 1,
+		CiTest = 2
+	}
+
+	[Native]
+	public enum DDRUMTimeseriesMemoryEventSource : long
+	{
+		None = 0,
+		Android = 1,
+		Ios = 2,
+		Browser = 3,
+		Flutter = 4,
+		ReactNative = 5,
+		Roku = 6,
+		Unity = 7,
+		KotlinMultiplatform = 8,
+		Electron = 9,
+		Cpp = 10,
+		Maui = 11,
+		Unreal = 12
+	}
+
+	[Native]
+	public enum DDRUMViewEventExecutionContextExecutionContextType : long
+	{
+		MainProcess = 0,
+		RendererProcess = 1,
+		UtilityProcess = 2
+	}
+
+	[Native]
+	public enum DDRUMViewUpdateEventDDPageStatesState : long
+	{
+		Active = 0,
+		Passive = 1,
+		Hidden = 2,
+		Frozen = 3,
+		Terminated = 4
+	}
+
+	[Native]
+	public enum DDRUMViewUpdateEventDDProfilingErrorReason : long
+	{
+		None = 0,
+		NotSupportedByBrowser = 1,
+		FailedToLazyLoad = 2,
+		MissingDocumentPolicyHeader = 3,
+		UnexpectedException = 4
+	}
+
+	[Native]
+	public enum DDRUMViewUpdateEventDDProfilingQuotaReason : long
+	{
+		None = 0,
+		QuotaOk = 1,
+		QuotaExceeded = 2,
+		OrgDisabled = 3,
+		BackendUnavailable = 4,
+		Undefined = 5,
+		Timeout = 6,
+		ApiError = 7
+	}
+
+	[Native]
+	public enum DDRUMViewUpdateEventDDProfilingStatus : long
+	{
+		None = 0,
+		Starting = 1,
+		Running = 2,
+		Stopped = 3,
+		Error = 4
+	}
+
+	[Native]
+	public enum DDRUMViewUpdateEventExecutionContextExecutionContextType : long
+	{
+		MainProcess = 0,
+		RendererProcess = 1,
+		UtilityProcess = 2
+	}
+
+	[Native]
+	public enum DDRUMVitalAppLaunchEventExecutionContextExecutionContextType : long
+	{
+		MainProcess = 0,
+		RendererProcess = 1,
+		UtilityProcess = 2
+	}
+
+	[Native]
+	public enum DDRUMVitalDurationEventExecutionContextExecutionContextType : long
+	{
+		MainProcess = 0,
+		RendererProcess = 1,
+		UtilityProcess = 2
+	}
+
+	[Native]
+	public enum DDRUMVitalOperationStepEventExecutionContextExecutionContextType : long
+	{
+		MainProcess = 0,
+		RendererProcess = 1,
+		UtilityProcess = 2
+	}
+
+	[Native]
+	public enum DDTelemetryConfigurationEventTelemetryConfigurationSessionReplayCanvasRecordingQuality : long
+	{
+		None = 0,
+		Low = 1,
+		Medium = 2,
+		High = 3
 	}
 }

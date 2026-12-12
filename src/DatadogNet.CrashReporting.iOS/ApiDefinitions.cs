@@ -13,5 +13,15 @@ namespace DatadogCrashReporting
 		[Static]
 		[Export ("enable")]
 		void Enable ();
+
+		[Static, Export ("enableWith:")]
+		void EnableWith (DDCrashReporterConfiguration configuration);
+	}
+
+	[BaseType (typeof(NSObject))]
+	interface DDCrashReporterConfiguration
+	{
+		[Export ("appHangBacktraceEnabled")]
+		bool AppHangBacktraceEnabled { get; set; }
 	}
 }

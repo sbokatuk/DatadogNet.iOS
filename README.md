@@ -3,7 +3,7 @@
 [![NuGet](https://img.shields.io/nuget/v/DatadogNet.RUM.iOS?label=nuget)](https://www.nuget.org/packages/DatadogNet.RUM.iOS)
 [![release](https://github.com/sbokatuk/DatadogNet.iOS/actions/workflows/release.yml/badge.svg)](https://github.com/sbokatuk/DatadogNet.iOS/actions/workflows/release.yml)
 [![Targets: net8.0 | net9.0 | net10.0](https://img.shields.io/badge/targets-net8.0%20%7C%20net9.0%20%7C%20net10.0-512BD4)](#packages)
-[![dd-sdk-ios 3.15.0](https://img.shields.io/badge/dd--sdk--ios-3.15.0-632CA6)](https://github.com/DataDog/dd-sdk-ios/releases/tag/3.15.0)
+[![dd-sdk-ios 3.23.0](https://img.shields.io/badge/dd--sdk--ios-3.23.0-632CA6)](https://github.com/DataDog/dd-sdk-ios/releases/tag/3.23.0)
 [![Licence: MIT AND Apache-2.0](https://img.shields.io/badge/licence-MIT%20AND%20Apache--2.0-green)](#licence)
 
 .NET for iOS and .NET MAUI bindings for the native
@@ -31,7 +31,7 @@ DDDatadog.InitializeWithConfiguration(configuration, DDTrackingConsent.Granted()
 DDRUM.EnableWith(new DDRUMConfiguration(applicationID: "<RUM_APPLICATION_ID>"));
 ```
 
-Built against **dd-sdk-ios 3.15.0**. Coming from the 2.x packages? See
+Built against **dd-sdk-ios 3.23.0**. Coming from the 2.x packages? See
 [Migrating from 2.x](#migrating-from-2x) — the types moved namespace, so it is not a version bump
 alone.
 
@@ -70,7 +70,7 @@ change while the native binaries stay put.
 | `DatadogNet.WebViewTracking.iOS` | `DatadogWebViewTracking` | Core, Internal | Bridges RUM/Logs out of a `WKWebView`. |
 | `DatadogNet.CrashReporting.iOS` | `DatadogCrashReporting` | Core, Internal | Native crash capture (KSCrash). Reports through RUM. |
 | `DatadogNet.Flags.iOS` | `DatadogFlags` | Core, Internal | Feature flags. **No C# API yet** — see below. |
-| `DatadogNet.Profiling.iOS` | `DatadogProfiling` | Core, Internal | Continuous profiling. **No C# API yet** — see below. |
+| `DatadogNet.Profiling.iOS` | `DatadogProfiling` | Core, Internal | Continuous and application-launch profiling through `DDProfilingConfiguration`. |
 | `DatadogNet.Internal.iOS` | `DatadogInternal` | — | Shared foundation. Pulled in transitively. |
 | `DatadogNet.OpenTelemetryApi.iOS` | `OpenTelemetryApi` | — | OpenTelemetry API types for trace propagation. |
 | `DatadogNet.Objc.iOS` | — (meta-package) | Core, RUM, Logs, Trace, SessionReplay | **Compatibility only.** Redirects an existing 2.x `PackageReference`. New apps ignore it. |
@@ -78,10 +78,7 @@ change while the native binaries stay put.
 Reference the modules you use. A typical app takes `DatadogNet.Core.iOS` plus `DatadogNet.RUM.iOS`,
 and adds `Logs`, `Trace`, `SessionReplay`, `CrashReporting` or `WebViewTracking` as needed.
 
-> **`DatadogNet.Flags.iOS` and `DatadogNet.Profiling.iOS` expose no callable API.** Upstream ships
-> these modules but has not projected them into Objective-C, so there is nothing for C# to bind.
-> The packages exist so the set mirrors the SDK and so adding the API later is a version bump. There
-> is no reason to reference them today.
+> `DatadogNet.Flags.iOS` ships the native feature-flag framework. The upstream module exposes a Swift-only API.
 
 > **The dependency graph is the real one**, read off the frameworks' Mach-O load commands.
 > `DatadogInternal` is the root; every product module depends on it, and `DatadogTrace` also on
@@ -103,8 +100,8 @@ OS-provided Swift runtime, ABI-stable from 12.2.
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="DatadogNet.Core.iOS" Version="3.15.0.1" />
-  <PackageReference Include="DatadogNet.RUM.iOS" Version="3.15.0.1" />
+  <PackageReference Include="DatadogNet.Core.iOS" Version="3.23.0.1" />
+  <PackageReference Include="DatadogNet.RUM.iOS" Version="3.23.0.1" />
 </ItemGroup>
 ```
 
@@ -113,8 +110,8 @@ restore them:
 
 ```xml
 <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">
-  <PackageReference Include="DatadogNet.Core.iOS" Version="3.15.0.1" />
-  <PackageReference Include="DatadogNet.RUM.iOS" Version="3.15.0.1" />
+  <PackageReference Include="DatadogNet.Core.iOS" Version="3.23.0.1" />
+  <PackageReference Include="DatadogNet.RUM.iOS" Version="3.23.0.1" />
 </ItemGroup>
 ```
 
@@ -364,36 +361,9 @@ release of a consumer of this package before it was caught.
 
 ## API coverage
 
-Measured by diffing each framework's generated `-Swift.h` against `ApiDefinitions.cs`, not estimated.
+The binding follows the Objective-C surface of the vendor frameworks. In 3.23.0, `DatadogRUM` exposes 446 class and protocol names, including the new CPU and memory timeseries models. `DatadogProfiling` exposes two classes for configuring and enabling continuous and application-launch profiling. Core adds remote configuration, Trace supports request and span customization, and Crash Reporting exposes app-hang backtrace capture.
 
-| Framework | Objective-C types | Bound |
-| --- | ---: | ---: |
-| `DatadogRUM` | 377 | 377 |
-| `DatadogLogs` | 16 | 16 |
-| `DatadogCore` | 12 | 12 |
-| `DatadogTrace` | 12 | 12 |
-| `DatadogSessionReplay` | 4 | 4 |
-| `DatadogInternal` | 2 | 2 |
-| `DatadogCrashReporting` | 1 | 1 |
-| `DatadogWebViewTracking` | 1 | 1 |
-
-Member coverage is the same story: of 61 selectors and properties on `DatadogCore`, 59 are exported,
-and the two that are not are `init` and `new`, which `[DisableDefaultCtor]` removes on purpose.
-
-**What is missing is missing upstream.** Three parts of dd-sdk-ios have no Objective-C projection at
-all, so there is nothing for a binding to bind:
-
-| | Swift types | ObjC types | Consequence |
-| --- | ---: | ---: | --- |
-| `DatadogFlags` | 15 | **0** | Feature Flags are unreachable from C#. The API leans on generics (`FlagDetails<T>`) and enums with associated values (`AnyValue`), neither of which Swift projects into Objective-C. |
-| `DatadogProfiling` | 2 | **0** | Profiling is unreachable. |
-| `OpenTelemetryApi` | — | no `-Swift.h` at all | A pure-Swift module. `DatadogNet.OpenTelemetryApi.iOS` can only ever be a link-time dependency of `DatadogNet.Trace.iOS`. |
-
-`DatadogTrace` is additionally 24 public Swift types projected down to 12, and the casualty is
-`OTelTracerProvider` — so OpenTelemetry tracing is unreachable even though OpenTracing is not.
-
-`DatadogNet.Flags.iOS` and `DatadogNet.Profiling.iOS` therefore ship the frameworks and expose no
-callable API. They exist so the SDK is mirrored and so a future projection needs no new package.
+`DatadogFlags` and `OpenTelemetryApi` continue to provide Swift-only APIs in the vendor binaries. The Trace module still exposes the OpenTracing API from C#.
 
 There is a way around this — a hand-written Swift `@objc` wrapper, which we can compile ourselves —
 and a working prototype for Flags lives in
@@ -502,7 +472,7 @@ dotnet test tests/DatadogNet.iOS.PackageTests
 Run the on-simulator smoke tests against the packed packages:
 
 ```bash
-./.github/scripts/run-simulator-tests.sh 3.15.0.1 net9.0-ios18.0
+./.github/scripts/run-simulator-tests.sh 3.23.0.1 net9.0-ios18.0
 ```
 
 Build and run the sample:

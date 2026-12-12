@@ -12,6 +12,9 @@ namespace DatadogInternal
 		[Export ("consolePrint:")]
 		void ConsolePrint (string message);
 
+		[Static, Export ("setConsolePrint:")]
+		void SetConsolePrint (Action<string, DDCoreLoggerLevel> print);
+
 		[Static]
 		[Export ("telemetryDebugWithId:message:")]
 		void TelemetryDebugWithId (string id, string message);
