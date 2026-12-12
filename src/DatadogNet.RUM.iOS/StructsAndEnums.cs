@@ -36,7 +36,7 @@ namespace DatadogRUM
 		Unity = 6,
 		KotlinMultiplatform = 7,
 		Electron = 8,
-		Cpp = 9,
+		RumCpp = 9,
 		Maui = 10,
 		Unreal = 11
 	}
@@ -141,7 +141,7 @@ namespace DatadogRUM
 		Unity = 7,
 		KotlinMultiplatform = 8,
 		Electron = 9,
-		Cpp = 10,
+		RumCpp = 10,
 		Maui = 11,
 		Unreal = 12
 	}
@@ -168,7 +168,7 @@ namespace DatadogRUM
 		Unity = 6,
 		KotlinMultiplatform = 7,
 		Electron = 8,
-		Cpp = 9,
+		RumCpp = 9,
 		Maui = 10,
 		Unreal = 11
 	}
@@ -413,7 +413,7 @@ namespace DatadogRUM
 		Unity = 7,
 		KotlinMultiplatform = 8,
 		Electron = 9,
-		Cpp = 10,
+		RumCpp = 10,
 		Maui = 11,
 		Unreal = 12
 	}
@@ -449,7 +449,7 @@ namespace DatadogRUM
 		Unity = 6,
 		KotlinMultiplatform = 7,
 		Electron = 8,
-		Cpp = 9,
+		RumCpp = 9,
 		Maui = 10,
 		Unreal = 11
 	}
@@ -595,7 +595,7 @@ namespace DatadogRUM
 		Unity = 7,
 		KotlinMultiplatform = 8,
 		Electron = 9,
-		Cpp = 10,
+		RumCpp = 10,
 		Maui = 11,
 		Unreal = 12
 	}
@@ -626,7 +626,7 @@ namespace DatadogRUM
 		Unity = 6,
 		KotlinMultiplatform = 7,
 		Electron = 8,
-		Cpp = 9,
+		RumCpp = 9,
 		Maui = 10,
 		Unreal = 11
 	}
@@ -797,7 +797,7 @@ namespace DatadogRUM
 		Unity = 7,
 		KotlinMultiplatform = 8,
 		Electron = 9,
-		Cpp = 10,
+		RumCpp = 10,
 		Maui = 11,
 		Unreal = 12
 	}
@@ -830,7 +830,7 @@ namespace DatadogRUM
 		Unity = 6,
 		KotlinMultiplatform = 7,
 		Electron = 8,
-		Cpp = 9,
+		RumCpp = 9,
 		Maui = 10,
 		Unreal = 11
 	}
@@ -974,7 +974,7 @@ namespace DatadogRUM
 		Unity = 7,
 		KotlinMultiplatform = 8,
 		Electron = 9,
-		Cpp = 10,
+		RumCpp = 10,
 		Maui = 11,
 		Unreal = 12
 	}
@@ -1007,7 +1007,7 @@ namespace DatadogRUM
 		Unity = 6,
 		KotlinMultiplatform = 7,
 		Electron = 8,
-		Cpp = 9,
+		RumCpp = 9,
 		Maui = 10,
 		Unreal = 11
 	}
@@ -1108,7 +1108,7 @@ namespace DatadogRUM
 		Unity = 7,
 		KotlinMultiplatform = 8,
 		Electron = 9,
-		Cpp = 10,
+		RumCpp = 10,
 		Maui = 11,
 		Unreal = 12
 	}
@@ -1141,7 +1141,7 @@ namespace DatadogRUM
 		Unity = 6,
 		KotlinMultiplatform = 7,
 		Electron = 8,
-		Cpp = 9,
+		RumCpp = 9,
 		Maui = 10,
 		Unreal = 11
 	}
@@ -1267,7 +1267,7 @@ namespace DatadogRUM
 		Unity = 7,
 		KotlinMultiplatform = 8,
 		Electron = 9,
-		Cpp = 10,
+		RumCpp = 10,
 		Maui = 11,
 		Unreal = 12
 	}
@@ -1299,7 +1299,7 @@ namespace DatadogRUM
 		Unity = 6,
 		KotlinMultiplatform = 7,
 		Electron = 8,
-		Cpp = 9,
+		RumCpp = 9,
 		Maui = 10,
 		Unreal = 11
 	}
@@ -1425,7 +1425,7 @@ namespace DatadogRUM
 		Unity = 7,
 		KotlinMultiplatform = 8,
 		Electron = 9,
-		Cpp = 10,
+		RumCpp = 10,
 		Maui = 11,
 		Unreal = 12
 	}
@@ -1442,7 +1442,7 @@ namespace DatadogRUM
 		Unity = 6,
 		KotlinMultiplatform = 7,
 		Electron = 8,
-		Cpp = 9,
+		RumCpp = 9,
 		Maui = 10,
 		Unreal = 11
 	}
@@ -1568,7 +1568,7 @@ namespace DatadogRUM
 		Unity = 7,
 		KotlinMultiplatform = 8,
 		Electron = 9,
-		Cpp = 10,
+		RumCpp = 10,
 		Maui = 11,
 		Unreal = 12
 	}
@@ -1611,7 +1611,7 @@ namespace DatadogRUM
 		Unity = 5,
 		KotlinMultiplatform = 6,
 		Electron = 7,
-		Cpp = 8,
+		RumCpp = 8,
 		Maui = 9,
 		Unreal = 10
 	}
@@ -1691,7 +1691,7 @@ namespace DatadogRUM
 		Unity = 5,
 		KotlinMultiplatform = 6,
 		Electron = 7,
-		Cpp = 8,
+		RumCpp = 8,
 		Maui = 9,
 		Unreal = 10
 	}
@@ -1707,7 +1707,7 @@ namespace DatadogRUM
 		Unity = 5,
 		KotlinMultiplatform = 6,
 		Electron = 7,
-		Cpp = 8,
+		RumCpp = 8,
 		Maui = 9,
 		Unreal = 10
 	}
