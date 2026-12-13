@@ -1,4 +1,6 @@
 using System.IO.Compression;
+using System.Reflection.Metadata;
+using System.Reflection.PortableExecutable;
 
 namespace DatadogNet.iOS.PackageTests;
 
@@ -15,6 +17,42 @@ public class PackageLayoutTests
     /// <see cref="Native_payload_is_the_same_across_target_frameworks"/>.
     /// </summary>
     private const string PayloadTargetFramework = "net8.0-ios18.0";
+
+    [Theory]
+    [MemberData(nameof(Packages.BindingNames), MemberType = typeof(Packages))]
+    public void Assemblies_declare_the_deployment_target_of_their_native_framework(string name)
+    {
+        // The 3.23.0 device and simulator frameworks require iOS 15. The standalone
+        // OpenTelemetryApi framework targets iOS 12 and its binding uses the Swift runtime from iOS 12.2.
+        var expected = name == "OpenTelemetryApi" ? "iOS12.2" : "iOS15.0";
+        using var package = Packages.OpenPackage(name);
+        foreach (var tfm in Packages.ExpectedTargetFrameworks)
+        {
+            var dll = package.GetEntry($"lib/{tfm}/{Packages.AssemblyName(name)}.dll")!;
+            using var source = dll.Open();
+            using var image = new MemoryStream();
+            source.CopyTo(image);
+            image.Position = 0;
+            using var reader = new PEReader(image);
+            var metadata = reader.GetMetadataReader();
+            var attributes = metadata.GetAssemblyDefinition().GetCustomAttributes()
+                .Select(handle => metadata.GetCustomAttribute(handle));
+            var attribute = Assert.Single(attributes.Where(attr =>
+            {
+                if (attr.Constructor.Kind != HandleKind.MemberReference)
+                {
+                    return false;
+                }
+                var type = metadata.GetMemberReference((MemberReferenceHandle)attr.Constructor).Parent;
+                return type.Kind == HandleKind.TypeReference &&
+                       metadata.GetString(metadata.GetTypeReference((TypeReferenceHandle)type).Name) ==
+                       "SupportedOSPlatformAttribute";
+            }));
+            var value = metadata.GetBlobReader(attribute.Value);
+            Assert.Equal(1, value.ReadUInt16());
+            Assert.Equal(expected, value.ReadSerializedString());
+        }
+    }
 
     [Theory]
     [MemberData(nameof(Packages.BindingNames), MemberType = typeof(Packages))]

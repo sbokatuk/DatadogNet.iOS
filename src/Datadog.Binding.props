@@ -33,13 +33,9 @@
     <CheckEolTargetFramework>false</CheckEolTargetFramework>
     <CheckEolWorkloads>false</CheckEolWorkloads>
 
-    <!--
-      iOS 12.2, not the 12.0 the previous repository used. The Datadog frameworks are Swift, and
-      they rely on the OS-provided Swift runtime rather than embedding their own - which is only
-      ABI-stable from 12.2. A package claiming 12.0 was claiming support for two OS versions on
-      which its own dependency does not exist.
-    -->
-    <SupportedOSPlatformVersion>12.2</SupportedOSPlatformVersion>
+    <SupportedOSPlatformVersion>$(DatadogMinimumIosVersion)</SupportedOSPlatformVersion>
+    <!-- The vendored OpenTelemetryApi framework still targets iOS 12 and consumes the Swift runtime. -->
+    <SupportedOSPlatformVersion Condition="'$(DatadogFramework)' == 'OpenTelemetryApi'">12.2</SupportedOSPlatformVersion>
 
     <IsBindingProject>true</IsBindingProject>
     <!--
@@ -133,8 +129,8 @@
   </Target>
 
   <!--
-    dd-sdk-ios builds its prebuilt device slices with a 12.0 deployment target (the simulator
-    slices get 14.0, the arm64-simulator floor). Below iOS 13, Swift withholds the static
+    Earlier dd-sdk-ios releases built their device slices with a 12.0 deployment target (the simulator
+    slices used 14.0, the arm64-simulator floor). Below iOS 13, Swift withholds the static
     Objective-C registration - the _OBJC_CLASS_$_<Name> symbol and the __objc_classlist entry -
     for @objc classes whose metadata needs runtime fix-ups, so 41 classes that every simulator
     slice exports are missing from the device slices, and any app whose static registrar reaches

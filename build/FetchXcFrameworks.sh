@@ -122,13 +122,18 @@ sha256_of() {
 #
 # plistlib is stdlib, and python3 is already required by the package merge step.
 strip_to_ios_slices() {
-    python3 - "$1" <<'PYTHON'
+    python3 - "$1" "$PROPS" <<'PYTHON'
 import plistlib
 import shutil
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 root = Path(sys.argv[1])
+datadog_floor = ET.parse(sys.argv[2]).findtext(".//DatadogMinimumIosVersion")
+
+def version(value):
+    return tuple(int(part) for part in value.split("."))
 
 def is_ios_device_or_simulator(library):
     """True for the plain-iOS slices, excluding the macCatalyst one.
@@ -164,6 +169,12 @@ for manifest in sorted(root.glob("*.xcframework/Info.plist")):
         shutil.rmtree(framework / library["LibraryIdentifier"], ignore_errors=True)
 
     for library in keep:
+        info = framework / library["LibraryIdentifier"] / library["LibraryPath"] / "Info.plist"
+        minimum = plistlib.loads(info.read_bytes())["MinimumOSVersion"]
+        managed_floor = "12.2" if framework.stem == "OpenTelemetryApi" else datadog_floor
+        if version(minimum) > version(managed_floor):
+            raise SystemExit(f"{info}: requires iOS {minimum}, binding declares {managed_floor}")
+
         # dSYMs are only useful for symbolicating crashes in the native SDK itself, which is done
         # against the copies on Datadog's release page, not against a copy embedded in every
         # consuming app's package. They are roughly half the payload.

@@ -17,7 +17,7 @@
     <ApplicationId>com.sbokatuk.datadognet.devicetests</ApplicationId>
     <ApplicationVersion>1</ApplicationVersion>
     <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
-    <SupportedOSPlatformVersion>12.2</SupportedOSPlatformVersion>
+    <SupportedOSPlatformVersion>$(DatadogMinimumIosVersion)</SupportedOSPlatformVersion>
 
     <!--
       The smoke tests report through stdout, which the runner script streams back with

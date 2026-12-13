@@ -21,7 +21,7 @@
     <TargetFrameworks Condition=" '$(DatadogSdkBand)' == 'net10' ">net10.0-ios26.0</TargetFrameworks>
     <CheckEolTargetFramework>false</CheckEolTargetFramework>
     <CheckEolWorkloads>false</CheckEolWorkloads>
-    <SupportedOSPlatformVersion>12.2</SupportedOSPlatformVersion>
+    <SupportedOSPlatformVersion>$(DatadogMinimumIosVersion)</SupportedOSPlatformVersion>
 
     <!-- No assembly of its own: the package is nothing but its dependency graph. -->
     <IncludeBuildOutput>false</IncludeBuildOutput>

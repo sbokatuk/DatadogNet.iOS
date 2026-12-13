@@ -85,8 +85,7 @@ and adds `Logs`, `Trace`, `SessionReplay`, `CrashReporting` or `WebViewTracking`
 > `OpenTelemetryApi`.
 
 **Target frameworks**: `net8.0-ios18.0`, `net9.0-ios18.0`, `net10.0-ios26.0`.
-**Minimum deployment target**: iOS **12.2** — the Datadog frameworks are Swift and use the
-OS-provided Swift runtime, ABI-stable from 12.2.
+**Minimum deployment target**: iOS **15.0**, as required by the device and simulator binaries in dd-sdk-ios 3.23.0. The independent OpenTelemetryApi binding supports iOS 12.2.
 
 > **net8 sunset.** The net8 head is already past its platform support window — the net8 mobile
 > workloads left support with MAUI 8 on 14 May 2025 — and ships for the apps that still target it,
@@ -116,7 +115,7 @@ restore them:
 ```
 
 ```xml
-<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">12.2</SupportedOSPlatformVersion>
+<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
 ```
 
 ---

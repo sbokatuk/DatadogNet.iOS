@@ -33,11 +33,7 @@
 		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
 		<ApplicationVersion>1</ApplicationVersion>
 
-		<!--
-		  12.2 is the floor the Datadog frameworks impose: they are Swift and use the OS-provided
-		  Swift runtime, which is only ABI-stable from 12.2.
-		-->
-		<SupportedOSPlatformVersion>12.2</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion>$(DatadogMinimumIosVersion)</SupportedOSPlatformVersion>
 	</PropertyGroup>
 
 	<ItemGroup>
