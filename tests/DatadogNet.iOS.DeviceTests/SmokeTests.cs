@@ -5,6 +5,7 @@ using DatadogCore;
 using DatadogCrashReporting;
 using DatadogInternal;
 using DatadogLogs;
+using DatadogProfiling;
 using DatadogRUM;
 using DatadogSessionReplay;
 using DatadogTrace;
@@ -68,6 +69,7 @@ public static class SmokeTests
     public static SmokeTest[] All =>
     [
         new("every native framework is linked and loadable", EveryFrameworkIsLinked),
+        new("configures native profiling, timeseries and remote settings", ConfiguresNativeFeatures),
         new("initializes the SDK", InitializesTheSdk),
         new("sets verbosity, consent, user and account info", SetsSdkLevelState),
         new("enables RUM", EnablesRum),
@@ -110,6 +112,19 @@ public static class SmokeTests
     [DllImport("/usr/lib/libSystem.dylib")]
     private static extern IntPtr _dyld_get_image_name(uint index);
 
+    private static void ConfiguresNativeFeatures()
+    {
+        using var remote = new DDRemoteConfiguration("simulator-settings") { CustomUrl = LocalEndpoint };
+        using var profiling = new DDProfilingConfiguration(LocalEndpoint, 17f, 29f);
+        using var cpu = DDRUMTimeseriesType.Cpu();
+        using var memory = DDRUMTimeseriesType.Memory();
+        using var timeseries = new DDRUMTimeseriesConfiguration([cpu, memory]);
+        using var rum = new DDRUMConfiguration(applicationID: RumApplicationId);
+        rum.SetTimeseriesConfiguration(timeseries);
+        if (remote.Id != "simulator-settings" || profiling.ApplicationLaunchSampleRate != 17f || profiling.ContinuousSampleRate != 29f)
+            throw new InvalidOperationException("The native configuration did not retain the supplied values.");
+    }
+
     /// <summary>
     /// Proves each of the eleven xcframeworks actually made it into the app and was loaded.
     /// </summary>
@@ -118,7 +133,7 @@ public static class SmokeTests
     /// assembly reaches its native framework only through selector strings, so a package whose
     /// .resources.zip was empty, or whose xcframework manifest advertised a slice that had been
     /// stripped, still compiles and links - and then fails at runtime the first time a type is
-    /// touched. DatadogFlags, DatadogProfiling and OpenTelemetryApi bind no managed types at all,
+    /// touched. DatadogFlags and OpenTelemetryApi bind no managed types at all,
     /// so for those there is no C# type whose use would reveal the problem.
     /// </remarks>
     private static void EveryFrameworkIsLinked()

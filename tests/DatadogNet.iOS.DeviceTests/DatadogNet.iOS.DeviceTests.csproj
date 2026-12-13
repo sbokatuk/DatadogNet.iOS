@@ -17,7 +17,7 @@
     <ApplicationId>com.sbokatuk.datadognet.devicetests</ApplicationId>
     <ApplicationVersion>1</ApplicationVersion>
     <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
-    <SupportedOSPlatformVersion>12.2</SupportedOSPlatformVersion>
+    <SupportedOSPlatformVersion>$(DatadogMinimumIosVersion)</SupportedOSPlatformVersion>
 
     <!--
       The smoke tests report through stdout, which the runner script streams back with
@@ -26,6 +26,11 @@
     -->
     <MtouchExtraArgs>--setenv=MONO_LOG_LEVEL=error</MtouchExtraArgs>
   </PropertyGroup>
+
+  <!-- dotnet/runtime#139072: use the last correctly signed Mono simulator runtime. -->
+  <ItemGroup Condition="'$(NETCoreSdkVersion)' == '10.0.405' and '$(RuntimeIdentifier)' == 'iossimulator-arm64' and '$(TargetFramework)' == 'net10.0-ios26.0'">
+    <FrameworkReference Update="Microsoft.NETCore.App" RuntimeFrameworkVersion="10.0.15" />
+  </ItemGroup>
 
   <!--
     The e2e deliberately consumes the packed NuGets from ./artifacts rather than ProjectReferences,

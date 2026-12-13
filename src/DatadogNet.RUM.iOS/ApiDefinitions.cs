@@ -279,6 +279,9 @@ namespace DatadogRUM
 
 		[Export ("view", ArgumentSemantic.Strong)]
 		DDRUMActionEventView View { get; }
+
+		[NullAllowed, Export ("executionContext", ArgumentSemantic.Strong)]
+		DDRUMActionEventExecutionContext ExecutionContext { get; }
 	}
 
 	// @interface DDRUMActionEventAction
@@ -489,6 +492,9 @@ namespace DatadogRUM
 
 		[NullAllowed, Export ("traceSampleRate", ArgumentSemantic.Strong)]
 		NSNumber TraceSampleRate { get; }
+
+		[NullAllowed, Export ("sessionReplayExperimentalFeatures", ArgumentSemantic.Copy)]
+		string[] SessionReplayExperimentalFeatures { get; }
 	}
 
 	// @interface DDRUMActionEventDDSession
@@ -705,6 +711,12 @@ namespace DatadogRUM
 
 		[Export ("type")]
 		DDRUMActionEventSessionRUMSessionType Type { get; }
+
+		[NullAllowed, Export ("hasTimeseries", ArgumentSemantic.Strong)]
+		NSNumber HasTimeseries { get; }
+
+		[NullAllowed, Export ("isMainProcess", ArgumentSemantic.Strong)]
+		NSNumber IsMainProcess { get; }
 	}
 
 	// @interface DDRUMActionEventStream
@@ -744,6 +756,9 @@ namespace DatadogRUM
 
 		[Export ("url", ArgumentSemantic.Copy)]
 		string Url { get; set; }
+
+		[NullAllowed, Export ("isFake", ArgumentSemantic.Strong)]
+		NSNumber IsFake { get; }
 	}
 
 	// @interface DDRUMConfiguration
@@ -829,6 +844,9 @@ namespace DatadogRUM
 
 		[Export ("setLongTaskEventMapper:")]
 		void SetLongTaskEventMapper (Func<DDRUMLongTaskEvent, DDRUMLongTaskEvent> mapper);
+
+		[Export ("setTimeseriesConfiguration:")]
+		void SetTimeseriesConfiguration (DDRUMTimeseriesConfiguration configuration);
 	}
 
 	// @interface DDRUMErrorEvent
@@ -919,6 +937,9 @@ namespace DatadogRUM
 
 		[Export ("view", ArgumentSemantic.Strong)]
 		DDRUMErrorEventView View { get; }
+
+		[NullAllowed, Export ("executionContext", ArgumentSemantic.Strong)]
+		DDRUMErrorEventExecutionContext ExecutionContext { get; }
 	}
 
 	// @interface DDRUMErrorEventAction
@@ -1009,6 +1030,9 @@ namespace DatadogRUM
 
 		[NullAllowed, Export ("traceId", ArgumentSemantic.Copy)]
 		string TraceId { get; }
+
+		[NullAllowed, Export ("debugIds", ArgumentSemantic.Copy)]
+		DDRUMErrorEventDDDebugIds[] DebugIds { get; }
 	}
 
 	// @interface DDRUMErrorEventDDConfiguration
@@ -1027,6 +1051,9 @@ namespace DatadogRUM
 
 		[NullAllowed, Export ("traceSampleRate", ArgumentSemantic.Strong)]
 		NSNumber TraceSampleRate { get; }
+
+		[NullAllowed, Export ("sessionReplayExperimentalFeatures", ArgumentSemantic.Copy)]
+		string[] SessionReplayExperimentalFeatures { get; }
 	}
 
 	// @interface DDRUMErrorEventDDProfiling
@@ -1186,6 +1213,9 @@ namespace DatadogRUM
 
 		[NullAllowed, Export ("wasTruncated", ArgumentSemantic.Strong)]
 		NSNumber WasTruncated { get; }
+
+		[NullAllowed, Export ("wasmModules", ArgumentSemantic.Copy)]
+		DDRUMErrorEventErrorWasmModules[] WasmModules { get; }
 	}
 
 	// @interface DDRUMErrorEventErrorBinaryImages
@@ -1537,6 +1567,12 @@ namespace DatadogRUM
 
 		[Export ("type")]
 		DDRUMErrorEventSessionRUMSessionType Type { get; }
+
+		[NullAllowed, Export ("hasTimeseries", ArgumentSemantic.Strong)]
+		NSNumber HasTimeseries { get; }
+
+		[NullAllowed, Export ("isMainProcess", ArgumentSemantic.Strong)]
+		NSNumber IsMainProcess { get; }
 	}
 
 	// @interface DDRUMErrorEventStream
@@ -1576,6 +1612,9 @@ namespace DatadogRUM
 
 		[Export ("url", ArgumentSemantic.Copy)]
 		string Url { get; set; }
+
+		[NullAllowed, Export ("isFake", ArgumentSemantic.Strong)]
+		NSNumber IsFake { get; }
 	}
 
 	// @interface DDRUMFirstPartyHostsTracing
@@ -1692,6 +1731,9 @@ namespace DatadogRUM
 
 		[Export ("view", ArgumentSemantic.Strong)]
 		DDRUMLongTaskEventView View { get; }
+
+		[NullAllowed, Export ("executionContext", ArgumentSemantic.Strong)]
+		DDRUMLongTaskEventExecutionContext ExecutionContext { get; }
 	}
 
 	// @interface DDRUMLongTaskEventAction
@@ -1773,6 +1815,9 @@ namespace DatadogRUM
 
 		[NullAllowed, Export ("session", ArgumentSemantic.Strong)]
 		DDRUMLongTaskEventDDSession Session { get; }
+
+		[NullAllowed, Export ("debugIds", ArgumentSemantic.Copy)]
+		DDRUMLongTaskEventDDDebugIds[] DebugIds { get; }
 	}
 
 	// @interface DDRUMLongTaskEventDDConfiguration
@@ -1791,6 +1836,9 @@ namespace DatadogRUM
 
 		[NullAllowed, Export ("traceSampleRate", ArgumentSemantic.Strong)]
 		NSNumber TraceSampleRate { get; }
+
+		[NullAllowed, Export ("sessionReplayExperimentalFeatures", ArgumentSemantic.Copy)]
+		string[] SessionReplayExperimentalFeatures { get; }
 	}
 
 	// @interface DDRUMLongTaskEventDDProfiling
@@ -2097,6 +2145,12 @@ namespace DatadogRUM
 
 		[Export ("type")]
 		DDRUMLongTaskEventSessionRUMSessionType Type { get; }
+
+		[NullAllowed, Export ("hasTimeseries", ArgumentSemantic.Strong)]
+		NSNumber HasTimeseries { get; }
+
+		[NullAllowed, Export ("isMainProcess", ArgumentSemantic.Strong)]
+		NSNumber IsMainProcess { get; }
 	}
 
 	// @interface DDRUMLongTaskEventStream
@@ -2133,6 +2187,9 @@ namespace DatadogRUM
 
 		[Export ("url", ArgumentSemantic.Copy)]
 		string Url { get; set; }
+
+		[NullAllowed, Export ("isFake", ArgumentSemantic.Strong)]
+		NSNumber IsFake { get; }
 	}
 
 	// @interface DDRUMMonitor
@@ -2262,6 +2319,15 @@ namespace DatadogRUM
 
 		[Export ("failFeatureOperationWithName:operationKey:reason:attributes:")]
 		void FailFeatureOperationWithName (string name, [NullAllowed] string operationKey, DDRUMFeatureOperationFailureReason reason, NSDictionary<NSString, NSObject> attributes);
+
+		[Export ("addErrorWithMessage:type:stack:source:attributes:")]
+		void AddErrorWithMessage (string message, [NullAllowed] string type, [NullAllowed] string stack, DDRUMErrorSource source, NSDictionary<NSString, NSObject> attributes);
+
+		[Export ("stopResourceWithErrorWithResourceKey:message:type:stack:response:attributes:")]
+		void StopResourceWithError (string resourceKey, string message, [NullAllowed] string type, [NullAllowed] string stack, [NullAllowed] NSUrlResponse response, NSDictionary<NSString, NSObject> attributes);
+
+		[Export ("_internal_addLongTaskAt:duration:attributes:")]
+		void InternalAddLongTaskAt (NSDate time, double duration, NSDictionary<NSString, NSObject> attributes);
 	}
 
 	// @interface DDRUMResourceEvent
@@ -2346,6 +2412,9 @@ namespace DatadogRUM
 
 		[Export ("view", ArgumentSemantic.Strong)]
 		DDRUMResourceEventView View { get; }
+
+		[NullAllowed, Export ("executionContext", ArgumentSemantic.Strong)]
+		DDRUMResourceEventExecutionContext ExecutionContext { get; }
 	}
 
 	// @interface DDRUMResourceEventAction
@@ -2454,6 +2523,9 @@ namespace DatadogRUM
 
 		[NullAllowed, Export ("traceSampleRate", ArgumentSemantic.Strong)]
 		NSNumber TraceSampleRate { get; }
+
+		[NullAllowed, Export ("sessionReplayExperimentalFeatures", ArgumentSemantic.Copy)]
+		string[] SessionReplayExperimentalFeatures { get; }
 	}
 
 	// @interface DDRUMResourceEventDDSession
@@ -2733,6 +2805,12 @@ namespace DatadogRUM
 
 		[NullAllowed, Export ("worker", ArgumentSemantic.Strong)]
 		DDRUMResourceEventResourceWorker Worker { get; }
+
+		[NullAllowed, Export ("localCacheHit", ArgumentSemantic.Strong)]
+		NSNumber LocalCacheHit { get; }
+
+		[NullAllowed, Export ("message", ArgumentSemantic.Strong)]
+		DDRUMResourceEventResourceMessage Message { get; }
 	}
 
 	// @interface DDRUMResourceEventResourceConnect
@@ -2955,6 +3033,12 @@ namespace DatadogRUM
 
 		[Export ("type")]
 		DDRUMResourceEventSessionRUMSessionType Type { get; }
+
+		[NullAllowed, Export ("hasTimeseries", ArgumentSemantic.Strong)]
+		NSNumber HasTimeseries { get; }
+
+		[NullAllowed, Export ("isMainProcess", ArgumentSemantic.Strong)]
+		NSNumber IsMainProcess { get; }
 	}
 
 	// @interface DDRUMResourceEventStream
@@ -2991,6 +3075,9 @@ namespace DatadogRUM
 
 		[Export ("url", ArgumentSemantic.Copy)]
 		string Url { get; set; }
+
+		[NullAllowed, Export ("isFake", ArgumentSemantic.Strong)]
+		NSNumber IsFake { get; }
 	}
 
 	// @interface DDRUMTrackResourceHeaders
@@ -3023,6 +3110,9 @@ namespace DatadogRUM
 
 		[Export ("setTrackResourceHeaders:")]
 		void SetTrackResourceHeaders (DDRUMTrackResourceHeaders trackResourceHeaders);
+
+		[Export ("setDisallowList:")]
+		void SetDisallowList (string[] disallowList);
 	}
 
 	// @interface DDRUMView
@@ -3122,6 +3212,9 @@ namespace DatadogRUM
 
 		[Export ("view", ArgumentSemantic.Strong)]
 		DDRUMViewEventView View { get; }
+
+		[NullAllowed, Export ("executionContext", ArgumentSemantic.Strong)]
+		DDRUMViewEventExecutionContext ExecutionContext { get; }
 	}
 
 	// @interface DDRUMViewEventApplication
@@ -3221,6 +3314,12 @@ namespace DatadogRUM
 
 		[NullAllowed, Export ("traceSampleRate", ArgumentSemantic.Strong)]
 		NSNumber TraceSampleRate { get; }
+
+		[NullAllowed, Export ("remoteConfigurationId", ArgumentSemantic.Copy)]
+		string RemoteConfigurationId { get; }
+
+		[NullAllowed, Export ("sessionReplayExperimentalFeatures", ArgumentSemantic.Copy)]
+		string[] SessionReplayExperimentalFeatures { get; }
 	}
 
 	// @interface DDRUMViewEventDDPageStates
@@ -3524,6 +3623,12 @@ namespace DatadogRUM
 
 		[Export ("type")]
 		DDRUMViewEventSessionRUMSessionType Type { get; }
+
+		[NullAllowed, Export ("hasTimeseries", ArgumentSemantic.Strong)]
+		NSNumber HasTimeseries { get; }
+
+		[NullAllowed, Export ("isMainProcess", ArgumentSemantic.Strong)]
+		NSNumber IsMainProcess { get; }
 	}
 
 	// @interface DDRUMViewEventStream
@@ -3725,6 +3830,9 @@ namespace DatadogRUM
 
 		[Export ("url", ArgumentSemantic.Copy)]
 		string Url { get; set; }
+
+		[NullAllowed, Export ("isFake", ArgumentSemantic.Strong)]
+		NSNumber IsFake { get; }
 	}
 
 	// @interface DDRUMViewEventViewAccessibility
@@ -4211,6 +4319,9 @@ namespace DatadogRUM
 
 		[Export ("view", ArgumentSemantic.Strong)]
 		DDRUMViewUpdateEventView View { get; }
+
+		[NullAllowed, Export ("executionContext", ArgumentSemantic.Strong)]
+		DDRUMViewUpdateEventExecutionContext ExecutionContext { get; }
 	}
 
 	// @interface DDRUMViewUpdateEventApplication
@@ -4268,6 +4379,18 @@ namespace DatadogRUM
 
 		[NullAllowed, Export ("session", ArgumentSemantic.Strong)]
 		DDRUMViewUpdateEventDDSession Session { get; }
+
+		[NullAllowed, Export ("cls", ArgumentSemantic.Strong)]
+		DDRUMViewUpdateEventDDCLS Cls { get; }
+
+		[NullAllowed, Export ("pageStates", ArgumentSemantic.Copy)]
+		DDRUMViewUpdateEventDDPageStates[] PageStates { get; }
+
+		[NullAllowed, Export ("profiling", ArgumentSemantic.Strong)]
+		DDRUMViewUpdateEventDDProfiling Profiling { get; }
+
+		[NullAllowed, Export ("replayStats", ArgumentSemantic.Strong)]
+		DDRUMViewUpdateEventDDReplayStats ReplayStats { get; }
 	}
 
 	// @interface DDRUMViewUpdateEventDDConfiguration
@@ -4286,6 +4409,15 @@ namespace DatadogRUM
 
 		[NullAllowed, Export ("traceSampleRate", ArgumentSemantic.Strong)]
 		NSNumber TraceSampleRate { get; }
+
+		[NullAllowed, Export ("remoteConfigurationId", ArgumentSemantic.Copy)]
+		string RemoteConfigurationId { get; }
+
+		[NullAllowed, Export ("sessionReplayExperimentalFeatures", ArgumentSemantic.Copy)]
+		string[] SessionReplayExperimentalFeatures { get; }
+
+		[NullAllowed, Export ("startSessionReplayRecordingManually", ArgumentSemantic.Strong)]
+		NSNumber StartSessionReplayRecordingManually { get; }
 	}
 
 	// @interface DDRUMViewUpdateEventDDSession
@@ -4547,6 +4679,12 @@ namespace DatadogRUM
 
 		[Export ("type")]
 		DDRUMViewUpdateEventSessionRUMSessionType Type { get; }
+
+		[NullAllowed, Export ("hasTimeseries", ArgumentSemantic.Strong)]
+		NSNumber HasTimeseries { get; }
+
+		[NullAllowed, Export ("isMainProcess", ArgumentSemantic.Strong)]
+		NSNumber IsMainProcess { get; }
 	}
 
 	// @interface DDRUMViewUpdateEventStream
@@ -4748,6 +4886,9 @@ namespace DatadogRUM
 
 		[Export ("url", ArgumentSemantic.Copy)]
 		string Url { get; set; }
+
+		[NullAllowed, Export ("isFake", ArgumentSemantic.Strong)]
+		NSNumber IsFake { get; }
 	}
 
 	// @interface DDRUMViewUpdateEventViewAccessibility
@@ -5231,6 +5372,9 @@ namespace DatadogRUM
 
 		[Export ("vital", ArgumentSemantic.Strong)]
 		DDRUMVitalAppLaunchEventVital Vital { get; }
+
+		[NullAllowed, Export ("executionContext", ArgumentSemantic.Strong)]
+		DDRUMVitalAppLaunchEventExecutionContext ExecutionContext { get; }
 	}
 
 	// @interface DDRUMVitalAppLaunchEventApplication
@@ -5306,6 +5450,9 @@ namespace DatadogRUM
 
 		[NullAllowed, Export ("traceSampleRate", ArgumentSemantic.Strong)]
 		NSNumber TraceSampleRate { get; }
+
+		[NullAllowed, Export ("sessionReplayExperimentalFeatures", ArgumentSemantic.Copy)]
+		string[] SessionReplayExperimentalFeatures { get; }
 	}
 
 	// @interface DDRUMVitalAppLaunchEventDDProfiling
@@ -5537,6 +5684,12 @@ namespace DatadogRUM
 
 		[Export ("type")]
 		DDRUMVitalAppLaunchEventSessionRUMSessionType Type { get; }
+
+		[NullAllowed, Export ("hasTimeseries", ArgumentSemantic.Strong)]
+		NSNumber HasTimeseries { get; }
+
+		[NullAllowed, Export ("isMainProcess", ArgumentSemantic.Strong)]
+		NSNumber IsMainProcess { get; }
 	}
 
 	// @interface DDRUMVitalAppLaunchEventStream
@@ -5573,6 +5726,9 @@ namespace DatadogRUM
 
 		[Export ("url", ArgumentSemantic.Copy)]
 		string Url { get; set; }
+
+		[NullAllowed, Export ("isFake", ArgumentSemantic.Strong)]
+		NSNumber IsFake { get; }
 	}
 
 	// @interface DDRUMVitalAppLaunchEventVital
@@ -5687,6 +5843,9 @@ namespace DatadogRUM
 
 		[Export ("vital", ArgumentSemantic.Strong)]
 		DDRUMVitalDurationEventVital Vital { get; }
+
+		[NullAllowed, Export ("executionContext", ArgumentSemantic.Strong)]
+		DDRUMVitalDurationEventExecutionContext ExecutionContext { get; }
 	}
 
 	// @interface DDRUMVitalDurationEventApplication
@@ -5762,6 +5921,9 @@ namespace DatadogRUM
 
 		[NullAllowed, Export ("traceSampleRate", ArgumentSemantic.Strong)]
 		NSNumber TraceSampleRate { get; }
+
+		[NullAllowed, Export ("sessionReplayExperimentalFeatures", ArgumentSemantic.Copy)]
+		string[] SessionReplayExperimentalFeatures { get; }
 	}
 
 	// @interface DDRUMVitalDurationEventDDProfiling
@@ -5993,6 +6155,12 @@ namespace DatadogRUM
 
 		[Export ("type")]
 		DDRUMVitalDurationEventSessionRUMSessionType Type { get; }
+
+		[NullAllowed, Export ("hasTimeseries", ArgumentSemantic.Strong)]
+		NSNumber HasTimeseries { get; }
+
+		[NullAllowed, Export ("isMainProcess", ArgumentSemantic.Strong)]
+		NSNumber IsMainProcess { get; }
 	}
 
 	// @interface DDRUMVitalDurationEventStream
@@ -6029,6 +6197,9 @@ namespace DatadogRUM
 
 		[Export ("url", ArgumentSemantic.Copy)]
 		string Url { get; set; }
+
+		[NullAllowed, Export ("isFake", ArgumentSemantic.Strong)]
+		NSNumber IsFake { get; }
 	}
 
 	// @interface DDRUMVitalDurationEventVital
@@ -6131,6 +6302,9 @@ namespace DatadogRUM
 
 		[Export ("vital", ArgumentSemantic.Strong)]
 		DDRUMVitalOperationStepEventVital Vital { get; }
+
+		[NullAllowed, Export ("executionContext", ArgumentSemantic.Strong)]
+		DDRUMVitalOperationStepEventExecutionContext ExecutionContext { get; }
 	}
 
 	// @interface DDRUMVitalOperationStepEventApplication
@@ -6206,6 +6380,9 @@ namespace DatadogRUM
 
 		[NullAllowed, Export ("traceSampleRate", ArgumentSemantic.Strong)]
 		NSNumber TraceSampleRate { get; }
+
+		[NullAllowed, Export ("sessionReplayExperimentalFeatures", ArgumentSemantic.Copy)]
+		string[] SessionReplayExperimentalFeatures { get; }
 	}
 
 	// @interface DDRUMVitalOperationStepEventDDProfiling
@@ -6437,6 +6614,12 @@ namespace DatadogRUM
 
 		[Export ("type")]
 		DDRUMVitalOperationStepEventSessionRUMSessionType Type { get; }
+
+		[NullAllowed, Export ("hasTimeseries", ArgumentSemantic.Strong)]
+		NSNumber HasTimeseries { get; }
+
+		[NullAllowed, Export ("isMainProcess", ArgumentSemantic.Strong)]
+		NSNumber IsMainProcess { get; }
 	}
 
 	// @interface DDRUMVitalOperationStepEventStream
@@ -6473,6 +6656,9 @@ namespace DatadogRUM
 
 		[Export ("url", ArgumentSemantic.Copy)]
 		string Url { get; set; }
+
+		[NullAllowed, Export ("isFake", ArgumentSemantic.Strong)]
+		NSNumber IsFake { get; }
 	}
 
 	// @interface DDRUMVitalOperationStepEventVital
@@ -6926,6 +7112,46 @@ namespace DatadogRUM
 
 		[Export ("viewTrackingStrategy")]
 		DDTelemetryConfigurationEventTelemetryConfigurationViewTrackingStrategy ViewTrackingStrategy { get; }
+
+		[NullAllowed, Export ("betaEnableViewUpdates", ArgumentSemantic.Strong)]
+		NSNumber BetaEnableViewUpdates { get; set; }
+
+		[NullAllowed, Export ("betaTrackSoftNavigations", ArgumentSemantic.Strong)]
+		NSNumber BetaTrackSoftNavigations { get; set; }
+
+		[NullAllowed, Export ("betaTrackWebSockets", ArgumentSemantic.Strong)]
+		NSNumber BetaTrackWebSockets { get; set; }
+
+		[NullAllowed, Export ("initContext", ArgumentSemantic.Strong)]
+		DDTelemetryConfigurationEventTelemetryConfigurationInitContext InitContext { get; }
+
+
+		[NullAllowed, Export ("profilingAnrEnabled", ArgumentSemantic.Strong)]
+		NSNumber ProfilingAnrEnabled { get; set; }
+
+		[NullAllowed, Export ("profilingApplicationLaunchSampleRate", ArgumentSemantic.Strong)]
+		NSNumber ProfilingApplicationLaunchSampleRate { get; set; }
+
+		[NullAllowed, Export ("remoteConfiguration", ArgumentSemantic.Strong)]
+		DDTelemetryConfigurationEventTelemetryConfigurationRemoteConfiguration RemoteConfiguration { get; }
+
+		[NullAllowed, Export ("sessionReplayCanvasRecording", ArgumentSemantic.Strong)]
+		NSNumber SessionReplayCanvasRecording { get; set; }
+
+		[Export ("sessionReplayCanvasRecordingQuality")]
+		DDTelemetryConfigurationEventTelemetryConfigurationSessionReplayCanvasRecordingQuality SessionReplayCanvasRecordingQuality { get; set; }
+
+		[NullAllowed, Export ("trackIpcResources", ArgumentSemantic.Strong)]
+		NSNumber TrackIpcResources { get; set; }
+
+		[NullAllowed, Export ("unrealVersion", ArgumentSemantic.Copy)]
+		string UnrealVersion { get; set; }
+
+		[NullAllowed, Export ("useClientSideStats", ArgumentSemantic.Strong)]
+		NSNumber UseClientSideStats { get; }
+
+		[NullAllowed, Export ("useTraceSamplingRules", ArgumentSemantic.Strong)]
+		NSNumber UseTraceSamplingRules { get; }
 	}
 
 	// @interface DDTelemetryConfigurationEventTelemetryConfigurationForwardConsoleLogs
@@ -7402,5 +7628,1154 @@ namespace DatadogRUM
 	{
 		[Export ("forwardingTargetOrNil")]
 		NSObject ForwardingTargetOrNil ();
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMActionEventExecutionContext
+	{
+		[Export ("id", ArgumentSemantic.Copy)]
+		string Id { get; }
+
+		[NullAllowed, Export ("name", ArgumentSemantic.Copy)]
+		string Name { get; set; }
+
+		[Export ("type")]
+		DDRUMActionEventExecutionContextExecutionContextType Type { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMErrorEventDDDebugIds
+	{
+		[Export ("id", ArgumentSemantic.Copy)]
+		string Id { get; }
+
+		[Export ("url", ArgumentSemantic.Copy)]
+		string Url { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMErrorEventErrorWasmModules
+	{
+		[Export ("buildId", ArgumentSemantic.Copy)]
+		string BuildId { get; }
+
+		[Export ("debugInfoType")]
+		DDRUMErrorEventErrorWasmModulesDebugInfoType DebugInfoType { get; }
+
+		[Export ("url", ArgumentSemantic.Copy)]
+		string Url { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMErrorEventExecutionContext
+	{
+		[Export ("id", ArgumentSemantic.Copy)]
+		string Id { get; }
+
+		[NullAllowed, Export ("name", ArgumentSemantic.Copy)]
+		string Name { get; set; }
+
+		[Export ("type")]
+		DDRUMErrorEventExecutionContextExecutionContextType Type { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMLongTaskEventDDDebugIds
+	{
+		[Export ("id", ArgumentSemantic.Copy)]
+		string Id { get; }
+
+		[Export ("url", ArgumentSemantic.Copy)]
+		string Url { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMLongTaskEventExecutionContext
+	{
+		[Export ("id", ArgumentSemantic.Copy)]
+		string Id { get; }
+
+		[NullAllowed, Export ("name", ArgumentSemantic.Copy)]
+		string Name { get; set; }
+
+		[Export ("type")]
+		DDRUMLongTaskEventExecutionContextExecutionContextType Type { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMResourceEventExecutionContext
+	{
+		[Export ("id", ArgumentSemantic.Copy)]
+		string Id { get; }
+
+		[NullAllowed, Export ("name", ArgumentSemantic.Copy)]
+		string Name { get; set; }
+
+		[Export ("type")]
+		DDRUMResourceEventExecutionContextExecutionContextType Type { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMResourceEventResourceMessage
+	{
+		[Export ("api")]
+		DDRUMResourceEventResourceMessageAPI Api { get; }
+
+		[Export ("id", ArgumentSemantic.Copy)]
+		string Id { get; }
+
+		[NullAllowed, Export ("isError", ArgumentSemantic.Strong)]
+		NSNumber IsError { get; }
+
+		[Export ("role")]
+		DDRUMResourceEventResourceMessageRole Role { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesConfiguration
+	{
+		[Export ("initWithCollectTypes:")]
+		NativeHandle Constructor (DDRUMTimeseriesType[] collectTypes);
+
+		[Static, Export ("default")]
+		DDRUMTimeseriesConfiguration Default ();
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesCpuEvent
+	{
+		[Export ("dd", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesCpuEventDD Dd { get; }
+
+		[NullAllowed, Export ("account", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesCpuEventRUMAccount Account { get; }
+
+		[Export ("application", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesCpuEventApplication Application { get; }
+
+		[NullAllowed, Export ("buildId", ArgumentSemantic.Copy)]
+		string BuildId { get; }
+
+		[NullAllowed, Export ("buildVersion", ArgumentSemantic.Copy)]
+		string BuildVersion { get; }
+
+		[NullAllowed, Export ("ciTest", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesCpuEventRUMCITest CiTest { get; }
+
+		[NullAllowed, Export ("connectivity", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesCpuEventRUMConnectivity Connectivity { get; }
+
+		[NullAllowed, Export ("context", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesCpuEventRUMEventAttributes Context { get; }
+
+		[Export ("date", ArgumentSemantic.Strong)]
+		NSNumber Date { get; }
+
+		[NullAllowed, Export ("ddtags", ArgumentSemantic.Copy)]
+		string Ddtags { get; }
+
+		[NullAllowed, Export ("device", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesCpuEventDevice Device { get; }
+
+		[NullAllowed, Export ("display", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesCpuEventDisplay Display { get; }
+
+		[NullAllowed, Export ("executionContext", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesCpuEventExecutionContext ExecutionContext { get; }
+
+		[NullAllowed, Export ("os", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesCpuEventOperatingSystem Os { get; }
+
+		[NullAllowed, Export ("service", ArgumentSemantic.Copy)]
+		string Service { get; }
+
+		[Export ("session", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesCpuEventSession Session { get; }
+
+		[Export ("source")]
+		DDRUMTimeseriesCpuEventSource Source { get; }
+
+		[NullAllowed, Export ("stream", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesCpuEventStream Stream { get; }
+
+		[NullAllowed, Export ("synthetics", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesCpuEventRUMSyntheticsTest Synthetics { get; }
+
+		[NullAllowed, Export ("tab", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesCpuEventTAB Tab { get; }
+
+		[Export ("timeseries", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesCpuEventTimeseries Timeseries { get; }
+
+		[Export ("type", ArgumentSemantic.Copy)]
+		string Type { get; }
+
+		[NullAllowed, Export ("usr", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesCpuEventRUMUser Usr { get; }
+
+		[NullAllowed, Export ("version", ArgumentSemantic.Copy)]
+		string Version { get; }
+
+		[NullAllowed, Export ("view", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesCpuEventView View { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesCpuEventApplication
+	{
+		[NullAllowed, Export ("currentLocale", ArgumentSemantic.Copy)]
+		string CurrentLocale { get; }
+
+		[Export ("id", ArgumentSemantic.Copy)]
+		string Id { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesCpuEventDD
+	{
+		[NullAllowed, Export ("browserSdkVersion", ArgumentSemantic.Copy)]
+		string BrowserSdkVersion { get; }
+
+		[NullAllowed, Export ("configuration", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesCpuEventDDConfiguration Configuration { get; }
+
+		[Export ("formatVersion", ArgumentSemantic.Strong)]
+		NSNumber FormatVersion { get; }
+
+		[NullAllowed, Export ("sdkName", ArgumentSemantic.Copy)]
+		string SdkName { get; }
+
+		[NullAllowed, Export ("session", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesCpuEventDDSession Session { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesCpuEventDDConfiguration
+	{
+		[NullAllowed, Export ("profilingSampleRate", ArgumentSemantic.Strong)]
+		NSNumber ProfilingSampleRate { get; }
+
+		[NullAllowed, Export ("sessionReplayExperimentalFeatures", ArgumentSemantic.Copy)]
+		string[] SessionReplayExperimentalFeatures { get; }
+
+		[NullAllowed, Export ("sessionReplaySampleRate", ArgumentSemantic.Strong)]
+		NSNumber SessionReplaySampleRate { get; }
+
+		[Export ("sessionSampleRate", ArgumentSemantic.Strong)]
+		NSNumber SessionSampleRate { get; }
+
+		[NullAllowed, Export ("traceSampleRate", ArgumentSemantic.Strong)]
+		NSNumber TraceSampleRate { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesCpuEventDDSession
+	{
+		[Export ("plan")]
+		DDRUMTimeseriesCpuEventDDSessionPlan Plan { get; }
+
+		[Export ("sessionPrecondition")]
+		DDRUMTimeseriesCpuEventDDSessionRUMSessionPrecondition SessionPrecondition { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesCpuEventDevice
+	{
+		[NullAllowed, Export ("architecture", ArgumentSemantic.Copy)]
+		string Architecture { get; }
+
+		[NullAllowed, Export ("batteryLevel", ArgumentSemantic.Strong)]
+		NSNumber BatteryLevel { get; }
+
+		[NullAllowed, Export ("brand", ArgumentSemantic.Copy)]
+		string Brand { get; }
+
+		[NullAllowed, Export ("brightnessLevel", ArgumentSemantic.Strong)]
+		NSNumber BrightnessLevel { get; }
+
+		[NullAllowed, Export ("isLowRam", ArgumentSemantic.Strong)]
+		NSNumber IsLowRam { get; }
+
+		[NullAllowed, Export ("locale", ArgumentSemantic.Copy)]
+		string Locale { get; }
+
+		[NullAllowed, Export ("locales", ArgumentSemantic.Copy)]
+		string[] Locales { get; }
+
+		[NullAllowed, Export ("logicalCpuCount", ArgumentSemantic.Strong)]
+		NSNumber LogicalCpuCount { get; }
+
+		[NullAllowed, Export ("model", ArgumentSemantic.Copy)]
+		string Model { get; }
+
+		[NullAllowed, Export ("name", ArgumentSemantic.Copy)]
+		string Name { get; }
+
+		[NullAllowed, Export ("powerSavingMode", ArgumentSemantic.Strong)]
+		NSNumber PowerSavingMode { get; }
+
+		[NullAllowed, Export ("timeZone", ArgumentSemantic.Copy)]
+		string TimeZone { get; }
+
+		[NullAllowed, Export ("totalRam", ArgumentSemantic.Strong)]
+		NSNumber TotalRam { get; }
+
+		[Export ("type")]
+		DDRUMTimeseriesCpuEventDeviceDeviceType Type { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesCpuEventDisplay
+	{
+		[NullAllowed, Export ("viewport", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesCpuEventDisplayViewport Viewport { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesCpuEventDisplayViewport
+	{
+		[Export ("height", ArgumentSemantic.Strong)]
+		NSNumber Height { get; }
+
+		[Export ("width", ArgumentSemantic.Strong)]
+		NSNumber Width { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesCpuEventExecutionContext
+	{
+		[Export ("id", ArgumentSemantic.Copy)]
+		string Id { get; }
+
+		[NullAllowed, Export ("name", ArgumentSemantic.Copy)]
+		string Name { get; set; }
+
+		[Export ("type")]
+		DDRUMTimeseriesCpuEventExecutionContextExecutionContextType Type { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesCpuEventOperatingSystem
+	{
+		[NullAllowed, Export ("build", ArgumentSemantic.Copy)]
+		string Build { get; }
+
+		[Export ("name", ArgumentSemantic.Copy)]
+		string Name { get; }
+
+		[Export ("version", ArgumentSemantic.Copy)]
+		string Version { get; }
+
+		[Export ("versionMajor", ArgumentSemantic.Copy)]
+		string VersionMajor { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesCpuEventRUMAccount
+	{
+		[Export ("id", ArgumentSemantic.Copy)]
+		string Id { get; }
+
+		[NullAllowed, Export ("name", ArgumentSemantic.Copy)]
+		string Name { get; }
+
+		[Export ("accountInfo", ArgumentSemantic.Copy)]
+		NSDictionary<NSString, NSObject> AccountInfo { get; set; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesCpuEventRUMCITest
+	{
+		[Export ("testExecutionId", ArgumentSemantic.Copy)]
+		string TestExecutionId { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesCpuEventRUMConnectivity
+	{
+		[NullAllowed, Export ("cellular", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesCpuEventRUMConnectivityCellular Cellular { get; }
+
+		[Export ("effectiveType")]
+		DDRUMTimeseriesCpuEventRUMConnectivityEffectiveType EffectiveType { get; }
+
+		[NullAllowed, Export ("interfaces", ArgumentSemantic.Copy)]
+		NSNumber[] Interfaces { get; }
+
+		[Export ("status")]
+		DDRUMTimeseriesCpuEventRUMConnectivityStatus Status { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesCpuEventRUMConnectivityCellular
+	{
+		[NullAllowed, Export ("carrierName", ArgumentSemantic.Copy)]
+		string CarrierName { get; }
+
+		[NullAllowed, Export ("technology", ArgumentSemantic.Copy)]
+		string Technology { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesCpuEventRUMEventAttributes
+	{
+		[Export ("contextInfo", ArgumentSemantic.Copy)]
+		NSDictionary<NSString, NSObject> ContextInfo { get; set; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesCpuEventRUMSyntheticsTest
+	{
+		[NullAllowed, Export ("injected", ArgumentSemantic.Strong)]
+		NSNumber Injected { get; }
+
+		[Export ("resultId", ArgumentSemantic.Copy)]
+		string ResultId { get; }
+
+		[Export ("testId", ArgumentSemantic.Copy)]
+		string TestId { get; }
+
+		[Export ("syntheticsInfo", ArgumentSemantic.Copy)]
+		NSDictionary<NSString, NSObject> SyntheticsInfo { get; set; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesCpuEventRUMUser
+	{
+		[NullAllowed, Export ("anonymousId", ArgumentSemantic.Copy)]
+		string AnonymousId { get; }
+
+		[NullAllowed, Export ("email", ArgumentSemantic.Copy)]
+		string Email { get; }
+
+		[NullAllowed, Export ("id", ArgumentSemantic.Copy)]
+		string Id { get; }
+
+		[NullAllowed, Export ("name", ArgumentSemantic.Copy)]
+		string Name { get; }
+
+		[Export ("usrInfo", ArgumentSemantic.Copy)]
+		NSDictionary<NSString, NSObject> UsrInfo { get; set; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesCpuEventSession
+	{
+		[NullAllowed, Export ("hasReplay", ArgumentSemantic.Strong)]
+		NSNumber HasReplay { get; }
+
+		[NullAllowed, Export ("hasTimeseries", ArgumentSemantic.Strong)]
+		NSNumber HasTimeseries { get; }
+
+		[Export ("id", ArgumentSemantic.Copy)]
+		string Id { get; }
+
+		[NullAllowed, Export ("isMainProcess", ArgumentSemantic.Strong)]
+		NSNumber IsMainProcess { get; }
+
+		[Export ("type")]
+		DDRUMTimeseriesCpuEventSessionRUMSessionType Type { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesCpuEventStream
+	{
+		[Export ("id", ArgumentSemantic.Copy)]
+		string Id { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesCpuEventTAB
+	{
+		[Export ("id", ArgumentSemantic.Copy)]
+		string Id { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesCpuEventTimeseries
+	{
+		[Export ("data", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesCpuEventTimeseriesData Data { get; }
+
+		[Export ("end", ArgumentSemantic.Strong)]
+		NSNumber End { get; }
+
+		[Export ("id", ArgumentSemantic.Copy)]
+		string Id { get; }
+
+		[Export ("name", ArgumentSemantic.Copy)]
+		string Name { get; }
+
+		[Export ("schema", ArgumentSemantic.Copy)]
+		string Schema { get; }
+
+		[Export ("start", ArgumentSemantic.Strong)]
+		NSNumber Start { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesCpuEventTimeseriesData
+	{
+		[Export ("timestamps", ArgumentSemantic.Copy)]
+		NSNumber[] Timestamps { get; }
+
+		[Export ("values", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesCpuEventTimeseriesDataValues Values { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesCpuEventTimeseriesDataValues
+	{
+		[Export ("cpuUsage", ArgumentSemantic.Copy)]
+		NSNumber[] CpuUsage { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesCpuEventView
+	{
+		[Export ("id", ArgumentSemantic.Copy)]
+		string Id { get; }
+
+		[NullAllowed, Export ("isFake", ArgumentSemantic.Strong)]
+		NSNumber IsFake { get; }
+
+		[NullAllowed, Export ("name", ArgumentSemantic.Copy)]
+		string Name { get; set; }
+
+		[NullAllowed, Export ("referrer", ArgumentSemantic.Copy)]
+		string Referrer { get; set; }
+
+		[Export ("url", ArgumentSemantic.Copy)]
+		string Url { get; set; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesMemoryEvent
+	{
+		[Export ("dd", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesMemoryEventDD Dd { get; }
+
+		[NullAllowed, Export ("account", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesMemoryEventRUMAccount Account { get; }
+
+		[Export ("application", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesMemoryEventApplication Application { get; }
+
+		[NullAllowed, Export ("buildId", ArgumentSemantic.Copy)]
+		string BuildId { get; }
+
+		[NullAllowed, Export ("buildVersion", ArgumentSemantic.Copy)]
+		string BuildVersion { get; }
+
+		[NullAllowed, Export ("ciTest", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesMemoryEventRUMCITest CiTest { get; }
+
+		[NullAllowed, Export ("connectivity", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesMemoryEventRUMConnectivity Connectivity { get; }
+
+		[NullAllowed, Export ("context", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesMemoryEventRUMEventAttributes Context { get; }
+
+		[Export ("date", ArgumentSemantic.Strong)]
+		NSNumber Date { get; }
+
+		[NullAllowed, Export ("ddtags", ArgumentSemantic.Copy)]
+		string Ddtags { get; }
+
+		[NullAllowed, Export ("device", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesMemoryEventDevice Device { get; }
+
+		[NullAllowed, Export ("display", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesMemoryEventDisplay Display { get; }
+
+		[NullAllowed, Export ("executionContext", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesMemoryEventExecutionContext ExecutionContext { get; }
+
+		[NullAllowed, Export ("os", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesMemoryEventOperatingSystem Os { get; }
+
+		[NullAllowed, Export ("service", ArgumentSemantic.Copy)]
+		string Service { get; }
+
+		[Export ("session", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesMemoryEventSession Session { get; }
+
+		[Export ("source")]
+		DDRUMTimeseriesMemoryEventSource Source { get; }
+
+		[NullAllowed, Export ("stream", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesMemoryEventStream Stream { get; }
+
+		[NullAllowed, Export ("synthetics", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesMemoryEventRUMSyntheticsTest Synthetics { get; }
+
+		[NullAllowed, Export ("tab", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesMemoryEventTAB Tab { get; }
+
+		[Export ("timeseries", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesMemoryEventTimeseries Timeseries { get; }
+
+		[Export ("type", ArgumentSemantic.Copy)]
+		string Type { get; }
+
+		[NullAllowed, Export ("usr", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesMemoryEventRUMUser Usr { get; }
+
+		[NullAllowed, Export ("version", ArgumentSemantic.Copy)]
+		string Version { get; }
+
+		[NullAllowed, Export ("view", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesMemoryEventView View { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesMemoryEventApplication
+	{
+		[NullAllowed, Export ("currentLocale", ArgumentSemantic.Copy)]
+		string CurrentLocale { get; }
+
+		[Export ("id", ArgumentSemantic.Copy)]
+		string Id { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesMemoryEventDD
+	{
+		[NullAllowed, Export ("browserSdkVersion", ArgumentSemantic.Copy)]
+		string BrowserSdkVersion { get; }
+
+		[NullAllowed, Export ("configuration", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesMemoryEventDDConfiguration Configuration { get; }
+
+		[Export ("formatVersion", ArgumentSemantic.Strong)]
+		NSNumber FormatVersion { get; }
+
+		[NullAllowed, Export ("sdkName", ArgumentSemantic.Copy)]
+		string SdkName { get; }
+
+		[NullAllowed, Export ("session", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesMemoryEventDDSession Session { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesMemoryEventDDConfiguration
+	{
+		[NullAllowed, Export ("profilingSampleRate", ArgumentSemantic.Strong)]
+		NSNumber ProfilingSampleRate { get; }
+
+		[NullAllowed, Export ("sessionReplayExperimentalFeatures", ArgumentSemantic.Copy)]
+		string[] SessionReplayExperimentalFeatures { get; }
+
+		[NullAllowed, Export ("sessionReplaySampleRate", ArgumentSemantic.Strong)]
+		NSNumber SessionReplaySampleRate { get; }
+
+		[Export ("sessionSampleRate", ArgumentSemantic.Strong)]
+		NSNumber SessionSampleRate { get; }
+
+		[NullAllowed, Export ("traceSampleRate", ArgumentSemantic.Strong)]
+		NSNumber TraceSampleRate { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesMemoryEventDDSession
+	{
+		[Export ("plan")]
+		DDRUMTimeseriesMemoryEventDDSessionPlan Plan { get; }
+
+		[Export ("sessionPrecondition")]
+		DDRUMTimeseriesMemoryEventDDSessionRUMSessionPrecondition SessionPrecondition { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesMemoryEventDevice
+	{
+		[NullAllowed, Export ("architecture", ArgumentSemantic.Copy)]
+		string Architecture { get; }
+
+		[NullAllowed, Export ("batteryLevel", ArgumentSemantic.Strong)]
+		NSNumber BatteryLevel { get; }
+
+		[NullAllowed, Export ("brand", ArgumentSemantic.Copy)]
+		string Brand { get; }
+
+		[NullAllowed, Export ("brightnessLevel", ArgumentSemantic.Strong)]
+		NSNumber BrightnessLevel { get; }
+
+		[NullAllowed, Export ("isLowRam", ArgumentSemantic.Strong)]
+		NSNumber IsLowRam { get; }
+
+		[NullAllowed, Export ("locale", ArgumentSemantic.Copy)]
+		string Locale { get; }
+
+		[NullAllowed, Export ("locales", ArgumentSemantic.Copy)]
+		string[] Locales { get; }
+
+		[NullAllowed, Export ("logicalCpuCount", ArgumentSemantic.Strong)]
+		NSNumber LogicalCpuCount { get; }
+
+		[NullAllowed, Export ("model", ArgumentSemantic.Copy)]
+		string Model { get; }
+
+		[NullAllowed, Export ("name", ArgumentSemantic.Copy)]
+		string Name { get; }
+
+		[NullAllowed, Export ("powerSavingMode", ArgumentSemantic.Strong)]
+		NSNumber PowerSavingMode { get; }
+
+		[NullAllowed, Export ("timeZone", ArgumentSemantic.Copy)]
+		string TimeZone { get; }
+
+		[NullAllowed, Export ("totalRam", ArgumentSemantic.Strong)]
+		NSNumber TotalRam { get; }
+
+		[Export ("type")]
+		DDRUMTimeseriesMemoryEventDeviceDeviceType Type { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesMemoryEventDisplay
+	{
+		[NullAllowed, Export ("viewport", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesMemoryEventDisplayViewport Viewport { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesMemoryEventDisplayViewport
+	{
+		[Export ("height", ArgumentSemantic.Strong)]
+		NSNumber Height { get; }
+
+		[Export ("width", ArgumentSemantic.Strong)]
+		NSNumber Width { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesMemoryEventExecutionContext
+	{
+		[Export ("id", ArgumentSemantic.Copy)]
+		string Id { get; }
+
+		[NullAllowed, Export ("name", ArgumentSemantic.Copy)]
+		string Name { get; set; }
+
+		[Export ("type")]
+		DDRUMTimeseriesMemoryEventExecutionContextExecutionContextType Type { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesMemoryEventOperatingSystem
+	{
+		[NullAllowed, Export ("build", ArgumentSemantic.Copy)]
+		string Build { get; }
+
+		[Export ("name", ArgumentSemantic.Copy)]
+		string Name { get; }
+
+		[Export ("version", ArgumentSemantic.Copy)]
+		string Version { get; }
+
+		[Export ("versionMajor", ArgumentSemantic.Copy)]
+		string VersionMajor { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesMemoryEventRUMAccount
+	{
+		[Export ("id", ArgumentSemantic.Copy)]
+		string Id { get; }
+
+		[NullAllowed, Export ("name", ArgumentSemantic.Copy)]
+		string Name { get; }
+
+		[Export ("accountInfo", ArgumentSemantic.Copy)]
+		NSDictionary<NSString, NSObject> AccountInfo { get; set; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesMemoryEventRUMCITest
+	{
+		[Export ("testExecutionId", ArgumentSemantic.Copy)]
+		string TestExecutionId { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesMemoryEventRUMConnectivity
+	{
+		[NullAllowed, Export ("cellular", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesMemoryEventRUMConnectivityCellular Cellular { get; }
+
+		[Export ("effectiveType")]
+		DDRUMTimeseriesMemoryEventRUMConnectivityEffectiveType EffectiveType { get; }
+
+		[NullAllowed, Export ("interfaces", ArgumentSemantic.Copy)]
+		NSNumber[] Interfaces { get; }
+
+		[Export ("status")]
+		DDRUMTimeseriesMemoryEventRUMConnectivityStatus Status { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesMemoryEventRUMConnectivityCellular
+	{
+		[NullAllowed, Export ("carrierName", ArgumentSemantic.Copy)]
+		string CarrierName { get; }
+
+		[NullAllowed, Export ("technology", ArgumentSemantic.Copy)]
+		string Technology { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesMemoryEventRUMEventAttributes
+	{
+		[Export ("contextInfo", ArgumentSemantic.Copy)]
+		NSDictionary<NSString, NSObject> ContextInfo { get; set; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesMemoryEventRUMSyntheticsTest
+	{
+		[NullAllowed, Export ("injected", ArgumentSemantic.Strong)]
+		NSNumber Injected { get; }
+
+		[Export ("resultId", ArgumentSemantic.Copy)]
+		string ResultId { get; }
+
+		[Export ("testId", ArgumentSemantic.Copy)]
+		string TestId { get; }
+
+		[Export ("syntheticsInfo", ArgumentSemantic.Copy)]
+		NSDictionary<NSString, NSObject> SyntheticsInfo { get; set; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesMemoryEventRUMUser
+	{
+		[NullAllowed, Export ("anonymousId", ArgumentSemantic.Copy)]
+		string AnonymousId { get; }
+
+		[NullAllowed, Export ("email", ArgumentSemantic.Copy)]
+		string Email { get; }
+
+		[NullAllowed, Export ("id", ArgumentSemantic.Copy)]
+		string Id { get; }
+
+		[NullAllowed, Export ("name", ArgumentSemantic.Copy)]
+		string Name { get; }
+
+		[Export ("usrInfo", ArgumentSemantic.Copy)]
+		NSDictionary<NSString, NSObject> UsrInfo { get; set; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesMemoryEventSession
+	{
+		[NullAllowed, Export ("hasReplay", ArgumentSemantic.Strong)]
+		NSNumber HasReplay { get; }
+
+		[NullAllowed, Export ("hasTimeseries", ArgumentSemantic.Strong)]
+		NSNumber HasTimeseries { get; }
+
+		[Export ("id", ArgumentSemantic.Copy)]
+		string Id { get; }
+
+		[NullAllowed, Export ("isMainProcess", ArgumentSemantic.Strong)]
+		NSNumber IsMainProcess { get; }
+
+		[Export ("type")]
+		DDRUMTimeseriesMemoryEventSessionRUMSessionType Type { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesMemoryEventStream
+	{
+		[Export ("id", ArgumentSemantic.Copy)]
+		string Id { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesMemoryEventTAB
+	{
+		[Export ("id", ArgumentSemantic.Copy)]
+		string Id { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesMemoryEventTimeseries
+	{
+		[Export ("data", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesMemoryEventTimeseriesData Data { get; }
+
+		[Export ("end", ArgumentSemantic.Strong)]
+		NSNumber End { get; }
+
+		[Export ("id", ArgumentSemantic.Copy)]
+		string Id { get; }
+
+		[Export ("name", ArgumentSemantic.Copy)]
+		string Name { get; }
+
+		[Export ("schema", ArgumentSemantic.Copy)]
+		string Schema { get; }
+
+		[Export ("start", ArgumentSemantic.Strong)]
+		NSNumber Start { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesMemoryEventTimeseriesData
+	{
+		[Export ("timestamps", ArgumentSemantic.Copy)]
+		NSNumber[] Timestamps { get; }
+
+		[Export ("values", ArgumentSemantic.Strong)]
+		DDRUMTimeseriesMemoryEventTimeseriesDataValues Values { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesMemoryEventTimeseriesDataValues
+	{
+		[Export ("memoryFootprint", ArgumentSemantic.Copy)]
+		NSNumber[] MemoryFootprint { get; }
+
+		[NullAllowed, Export ("memoryNonResident", ArgumentSemantic.Copy)]
+		NSNumber[] MemoryNonResident { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesMemoryEventView
+	{
+		[Export ("id", ArgumentSemantic.Copy)]
+		string Id { get; }
+
+		[NullAllowed, Export ("isFake", ArgumentSemantic.Strong)]
+		NSNumber IsFake { get; }
+
+		[NullAllowed, Export ("name", ArgumentSemantic.Copy)]
+		string Name { get; set; }
+
+		[NullAllowed, Export ("referrer", ArgumentSemantic.Copy)]
+		string Referrer { get; set; }
+
+		[Export ("url", ArgumentSemantic.Copy)]
+		string Url { get; set; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMTimeseriesType
+	{
+		[Static, Export ("memory")]
+		DDRUMTimeseriesType Memory ();
+
+		[Static, Export ("cpu")]
+		DDRUMTimeseriesType Cpu ();
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMViewEventExecutionContext
+	{
+		[Export ("id", ArgumentSemantic.Copy)]
+		string Id { get; }
+
+		[NullAllowed, Export ("name", ArgumentSemantic.Copy)]
+		string Name { get; set; }
+
+		[Export ("type")]
+		DDRUMViewEventExecutionContextExecutionContextType Type { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMViewUpdateEventDDCLS
+	{
+		[NullAllowed, Export ("devicePixelRatio", ArgumentSemantic.Strong)]
+		NSNumber DevicePixelRatio { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMViewUpdateEventDDPageStates
+	{
+		[Export ("start", ArgumentSemantic.Strong)]
+		NSNumber Start { get; }
+
+		[Export ("state")]
+		DDRUMViewUpdateEventDDPageStatesState State { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMViewUpdateEventDDProfiling
+	{
+		[Export ("errorReason")]
+		DDRUMViewUpdateEventDDProfilingErrorReason ErrorReason { get; }
+
+		[Export ("quotaReason")]
+		DDRUMViewUpdateEventDDProfilingQuotaReason QuotaReason { get; }
+
+		[Export ("status")]
+		DDRUMViewUpdateEventDDProfilingStatus Status { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMViewUpdateEventDDReplayStats
+	{
+		[NullAllowed, Export ("recordsCount", ArgumentSemantic.Strong)]
+		NSNumber RecordsCount { get; }
+
+		[NullAllowed, Export ("segmentsCount", ArgumentSemantic.Strong)]
+		NSNumber SegmentsCount { get; }
+
+		[NullAllowed, Export ("segmentsTotalRawSize", ArgumentSemantic.Strong)]
+		NSNumber SegmentsTotalRawSize { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMViewUpdateEventExecutionContext
+	{
+		[Export ("id", ArgumentSemantic.Copy)]
+		string Id { get; }
+
+		[NullAllowed, Export ("name", ArgumentSemantic.Copy)]
+		string Name { get; set; }
+
+		[Export ("type")]
+		DDRUMViewUpdateEventExecutionContextExecutionContextType Type { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMVitalAppLaunchEventExecutionContext
+	{
+		[Export ("id", ArgumentSemantic.Copy)]
+		string Id { get; }
+
+		[NullAllowed, Export ("name", ArgumentSemantic.Copy)]
+		string Name { get; set; }
+
+		[Export ("type")]
+		DDRUMVitalAppLaunchEventExecutionContextExecutionContextType Type { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMVitalDurationEventExecutionContext
+	{
+		[Export ("id", ArgumentSemantic.Copy)]
+		string Id { get; }
+
+		[NullAllowed, Export ("name", ArgumentSemantic.Copy)]
+		string Name { get; set; }
+
+		[Export ("type")]
+		DDRUMVitalDurationEventExecutionContextExecutionContextType Type { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRUMVitalOperationStepEventExecutionContext
+	{
+		[Export ("id", ArgumentSemantic.Copy)]
+		string Id { get; }
+
+		[NullAllowed, Export ("name", ArgumentSemantic.Copy)]
+		string Name { get; set; }
+
+		[Export ("type")]
+		DDRUMVitalOperationStepEventExecutionContextExecutionContextType Type { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDTelemetryConfigurationEventTelemetryConfigurationInitContext
+	{
+		[NullAllowed, Export ("hasAccount", ArgumentSemantic.Strong)]
+		NSNumber HasAccount { get; }
+
+		[NullAllowed, Export ("hasUser", ArgumentSemantic.Strong)]
+		NSNumber HasUser { get; }
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDTelemetryConfigurationEventTelemetryConfigurationRemoteConfiguration
+	{
+		[NullAllowed, Export ("configId", ArgumentSemantic.Copy)]
+		string ConfigId { get; set; }
+
+		[NullAllowed, Export ("firstApplied", ArgumentSemantic.Strong)]
+		NSNumber FirstApplied { get; set; }
+
+		[NullAllowed, Export ("lastModified", ArgumentSemantic.Strong)]
+		NSNumber LastModified { get; set; }
+
+		[NullAllowed, Export ("lastSynced", ArgumentSemantic.Strong)]
+		NSNumber LastSynced { get; set; }
+
+		[NullAllowed, Export ("syncId", ArgumentSemantic.Copy)]
+		string SyncId { get; set; }
+
+		[NullAllowed, Export ("versionId", ArgumentSemantic.Copy)]
+		string VersionId { get; set; }
 	}
 }

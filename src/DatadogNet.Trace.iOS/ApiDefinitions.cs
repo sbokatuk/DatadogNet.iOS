@@ -196,6 +196,12 @@ namespace DatadogTrace
 		[NullAllowed, Export ("customEndpoint", ArgumentSemantic.Copy)]
 		NSUrl CustomEndpoint { get; set; }
 
+		[NullAllowed, Export ("customStatsEndpoint", ArgumentSemantic.Copy)]
+		NSUrl CustomStatsEndpoint { get; set; }
+
+		[Export ("featureFlags", ArgumentSemantic.Copy)]
+		NSDictionary<NSString, NSNumber> FeatureFlags { get; set; }
+
 		[Export ("setURLSessionTracking:")]
 		void SetURLSessionTracking (DDTraceURLSessionTracking tracking);
 	}
@@ -231,6 +237,25 @@ namespace DatadogTrace
 
 		[Export ("setRedactedStatusCodes:")]
 		void SetRedactedStatusCodes (NSNumber[] codes);
+
+		[Export ("setSpanCustomization:")]
+		void SetSpanCustomization (DDTraceSpanCustomization customize);
+	}
+
+	delegate void DDTraceSpanCustomization (DDTraceInterceptedRequest request, IOTSpan span, [NullAllowed] NSUrlResponse response, [NullAllowed] NSError error);
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDTraceInterceptedRequest
+	{
+		[NullAllowed, Export ("url", ArgumentSemantic.Copy)]
+		NSUrl Url { get; }
+
+		[NullAllowed, Export ("httpMethod", ArgumentSemantic.Copy)]
+		string HttpMethod { get; }
+
+		[NullAllowed, Export ("httpBody", ArgumentSemantic.Copy)]
+		NSData HttpBody { get; }
 	}
 
 	// @interface DDTracer

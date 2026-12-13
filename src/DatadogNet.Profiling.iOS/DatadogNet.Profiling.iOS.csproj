@@ -3,7 +3,7 @@
   <PropertyGroup>
     <DatadogFramework>DatadogProfiling</DatadogFramework>
     <DatadogPackageName>Profiling</DatadogPackageName>
-    <Description>.NET for iOS / .NET MAUI bindings for the native Datadog iOS SDK's DatadogProfiling framework: continuous profiling of the app's threads. Built against dd-sdk-ios $(DatadogNativeVersion). NOTE: upstream exposes no Objective-C API for this module yet, so it ships the native framework but no callable C# surface - see the package README.</Description>
+    <Description>.NET for iOS / .NET MAUI bindings for the native Datadog iOS SDK's DatadogProfiling framework: continuous profiling of the app's threads. Built against dd-sdk-ios $(DatadogNativeVersion). Configure launch and continuous sampling with DDProfilingConfiguration.</Description>
     <PackageTags>datadog-profiling;profiler</PackageTags>
   </PropertyGroup>
 

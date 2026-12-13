@@ -85,8 +85,25 @@ namespace DatadogCore
 		[Export ("setServerDateProvider:")]
 		void SetServerDateProvider (IDDServerDateProvider serverDateProvider);
 
+		[Export ("setRemoteConfiguration:")]
+		void SetRemoteConfiguration ([NullAllowed] DDRemoteConfiguration remoteConfiguration);
+
 		[Export ("initWithClientToken:env:")]
 		NativeHandle Constructor (string clientToken, string env);
+	}
+
+	[BaseType (typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface DDRemoteConfiguration
+	{
+		[Export ("initWithId:")]
+		NativeHandle Constructor (string id);
+
+		[Export ("id", ArgumentSemantic.Copy)]
+		string Id { get; set; }
+
+		[NullAllowed, Export ("customURL", ArgumentSemantic.Copy)]
+		NSUrl CustomUrl { get; set; }
 	}
 
 	// @interface DDCrossPlatformExtension
